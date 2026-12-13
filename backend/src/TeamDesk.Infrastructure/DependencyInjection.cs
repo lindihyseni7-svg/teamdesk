@@ -2,6 +2,8 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using TeamDesk.Application.Common.Interfaces;
+using TeamDesk.Infrastructure.Common;
+using TeamDesk.Infrastructure.Identity;
 using TeamDesk.Infrastructure.Persistence;
 
 namespace TeamDesk.Infrastructure;
@@ -18,6 +20,15 @@ public static class DependencyInjection
             .UseSnakeCaseNamingConvention());
 
         services.AddScoped<IAppDbContext>(sp => sp.GetRequiredService<AppDbContext>());
+
+        services.AddOptions<JwtOptions>()
+            .Bind(configuration.GetSection(JwtOptions.SectionName))
+            .Validate(o => o.SigningKey.Length >= 32, "Jwt:SigningKey must be at least 32 characters.")
+            .ValidateOnStart();
+
+        services.AddSingleton<IClock, SystemClock>();
+        services.AddSingleton<IPasswordHasher, PasswordHasher>();
+        services.AddScoped<ITokenService, TokenService>();
 
         services.AddHealthChecks().AddDbContextCheck<AppDbContext>("database");
 
