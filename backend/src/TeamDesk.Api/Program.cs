@@ -13,6 +13,7 @@ using TeamDesk.Application.Common.Security;
 using TeamDesk.Infrastructure;
 using TeamDesk.Infrastructure.Identity;
 using TeamDesk.Infrastructure.Persistence;
+using TeamDesk.Infrastructure.Persistence.Seed;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -87,9 +88,10 @@ if (app.Environment.IsDevelopment())
         options.DocumentTitle = "TeamDesk API";
     });
 
-    // Keeps the local database in sync with the latest migration.
+    // Keeps the local database in sync with the latest migration and adds demo accounts.
     using var scope = app.Services.CreateScope();
     await scope.ServiceProvider.GetRequiredService<AppDbContext>().Database.MigrateAsync();
+    await scope.ServiceProvider.GetRequiredService<DevDataSeeder>().SeedAsync();
 }
 
 app.UseCors();
