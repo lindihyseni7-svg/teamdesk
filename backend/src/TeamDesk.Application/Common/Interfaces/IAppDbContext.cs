@@ -5,6 +5,8 @@ namespace TeamDesk.Application.Common.Interfaces;
 
 public interface IAppDbContext
 {
+    DbSet<User> Users { get; }
+    DbSet<RefreshToken> RefreshTokens { get; }
     DbSet<Team> Teams { get; }
     DbSet<Category> Categories { get; }
     DbSet<SlaPolicy> SlaPolicies { get; }

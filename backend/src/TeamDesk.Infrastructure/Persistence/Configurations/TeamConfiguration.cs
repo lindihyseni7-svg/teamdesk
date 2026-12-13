@@ -13,5 +13,10 @@ public class TeamConfiguration : IEntityTypeConfiguration<Team>
         builder.Property(t => t.CreatedAt).HasDefaultValueSql("now()");
 
         builder.HasIndex(t => t.Name).IsUnique();
+
+        builder.HasOne(t => t.Manager)
+            .WithMany()
+            .HasForeignKey(t => t.ManagerId)
+            .OnDelete(DeleteBehavior.SetNull);
     }
 }
