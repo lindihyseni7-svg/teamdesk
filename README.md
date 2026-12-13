@@ -28,10 +28,18 @@ TeamDesk.Domain         → entities and business rules, no dependencies
 
 Planning documents (requirements, ER diagram, API design) are in [`docs/`](docs/).
 
+## Security highlights
+
+- Short-lived JWT access tokens (15 min) and rotating refresh tokens in an httpOnly cookie
+- Refresh token reuse detection: a reused token revokes every session of that user
+- Passwords hashed with PBKDF2 (ASP.NET Core Identity hasher), refresh tokens stored as SHA-256 hashes
+- Permission-based authorization: endpoints require permissions, roles map to permissions in one place
+- Rate limiting on login and registration, consistent ProblemDetails error responses
+
 ## Roadmap
 
 - [x] Solution setup, PostgreSQL with Docker, first migration, Swagger, health check
-- [ ] Authentication with JWT, roles and permissions
+- [x] Authentication with JWT, refresh tokens, roles and permissions
 - [ ] Users, teams, categories and SLA administration
 - [ ] Tickets with workflow and assignment
 - [ ] Comments and attachments
@@ -54,6 +62,17 @@ dotnet run --project src/TeamDesk.Api
 ```
 
 The API applies migrations on startup in development. Swagger UI opens at `http://localhost:5080/swagger`, and the health check is at `http://localhost:5080/health`.
+
+### Demo accounts (development)
+
+| Role | Email | Password |
+|---|---|---|
+| Admin | admin@teamdesk.test | Demo123! |
+| Manager | manager@teamdesk.test | Demo123! |
+| Agent | agent@teamdesk.test | Demo123! |
+| Customer | customer@teamdesk.test | Demo123! |
+
+In Swagger, call `POST /api/auth/login`, copy the `accessToken`, click **Authorize** and paste it.
 
 Run the tests:
 
