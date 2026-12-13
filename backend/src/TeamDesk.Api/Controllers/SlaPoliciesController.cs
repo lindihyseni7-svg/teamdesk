@@ -1,10 +1,13 @@
 using Microsoft.AspNetCore.Mvc;
+using TeamDesk.Api.Authorization;
+using TeamDesk.Application.Common.Security;
 using TeamDesk.Application.SlaPolicies;
 
 namespace TeamDesk.Api.Controllers;
 
 [ApiController]
 [Route("api/sla-policies")]
+[HasPermission(Permissions.SlaView)]
 public class SlaPoliciesController(ISlaPolicyService slaPolicies) : ControllerBase
 {
     [HttpGet]
