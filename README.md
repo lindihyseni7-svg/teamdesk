@@ -15,18 +15,25 @@ A customer support and ticketing platform built like a real SaaS product. Custom
 | DevOps | Docker, GitHub Actions |
 | API docs | OpenAPI + Swagger UI |
 
-## Architecture
+## Project structure
 
-The backend follows a layered (clean) architecture where dependencies point inwards:
+One backend project with plain folders, one frontend app:
 
 ```
-TeamDesk.Api            → HTTP endpoints, middleware, configuration
-TeamDesk.Application    → business logic and use cases
-TeamDesk.Infrastructure → EF Core, PostgreSQL, external services
-TeamDesk.Domain         → entities and business rules, no dependencies
+backend/TeamDesk.Api/
+  Controllers/   HTTP endpoints (thin, they call a service)
+  Services/      business logic, one service per feature
+  Entities/      database tables as C# classes, ticket workflow rules
+  Dtos/          request and response shapes, with validation attributes
+  Data/          EF Core DbContext, migrations, demo data
+  Security/      permissions, JWT, password hashing
+  Jobs/          background jobs (SLA escalation, auto-close, email)
+backend/TeamDesk.Tests/   unit and integration tests
+frontend/src/             Next.js pages, components and API client
 ```
 
-Planning and module-by-module documentation (in Albanian) is in [`docs/`](docs/).
+The browser only talks to the frontend (`localhost:3000`), which forwards `/api/*` to the backend.
+Documentation (in Albanian) with a 5-minute overview and a map of where each feature lives is in [`docs/`](docs/).
 
 ## Features
 
@@ -71,26 +78,20 @@ Planning and module-by-module documentation (in Albanian) is in [`docs/`](docs/)
 Requirements: Docker Desktop.
 
 ```bash
-docker compose --profile app up --build
+docker compose up --build
 ```
 
-| URL | What |
-|---|---|
-| http://localhost:3000 | TeamDesk (use the demo account buttons on the login page) |
-| http://localhost:8025 | Mailpit, shows every email the app sends |
-| http://localhost:5080/health | API health check |
+Open **http://localhost:3000** and use one of the demo account buttons on the login page. Emails are written to the API log (`docker logs teamdesk-api`).
 
 ## Development setup
 
 Requirements: .NET 10 SDK, Node.js 22 and Docker Desktop.
 
 ```bash
-docker compose up -d                                   # PostgreSQL + Mailpit only
-cd backend && dotnet run --project src/TeamDesk.Api    # API on http://localhost:5080
-cd frontend && npm install && npm run dev              # app on http://localhost:3000
+docker compose up -d postgres                       # database only
+cd backend && dotnet run --project TeamDesk.Api     # API on http://localhost:5080 (Swagger at /swagger)
+cd frontend && npm install && npm run dev           # app on http://localhost:3000
 ```
-
-In development the API applies migrations on startup and serves Swagger UI at `http://localhost:5080/swagger`.
 
 ### Demo accounts (development)
 
