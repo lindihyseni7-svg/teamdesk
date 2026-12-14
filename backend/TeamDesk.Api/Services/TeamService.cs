@@ -1,4 +1,3 @@
-using FluentValidation;
 using Microsoft.EntityFrameworkCore;
 
 namespace TeamDesk.Services;
@@ -6,8 +5,7 @@ namespace TeamDesk.Services;
 public class TeamService(
     AppDbContext db,
     ICurrentUser currentUser,
-    IClock clock,
-    IValidator<SaveTeamRequest> validator)
+    IClock clock)
 {
     public async Task<IReadOnlyList<TeamDto>> GetAllAsync(CancellationToken cancellationToken)
     {
@@ -44,7 +42,6 @@ public class TeamService(
 
     public async Task<TeamDetailsDto> CreateAsync(SaveTeamRequest request, CancellationToken cancellationToken)
     {
-        await validator.ValidateAndThrowAsync(request, cancellationToken);
         await EnsureUniqueNameAsync(request.Name, null, cancellationToken);
 
         var team = new Team
@@ -68,8 +65,6 @@ public class TeamService(
 
     public async Task<TeamDetailsDto> UpdateAsync(int id, SaveTeamRequest request, CancellationToken cancellationToken)
     {
-        await validator.ValidateAndThrowAsync(request, cancellationToken);
-
         var team = await FindAsync(id, cancellationToken);
         await EnsureUniqueNameAsync(request.Name, id, cancellationToken);
 

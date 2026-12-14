@@ -9,7 +9,7 @@ public class TeamServiceTests
 
     public TeamServiceTests()
     {
-        _sut = new TeamService(_db, _currentUser, new FakeClock(), new SaveTeamRequestValidator());
+        _sut = new TeamService(_db, _currentUser, new FakeClock());
     }
 
     [Fact]

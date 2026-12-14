@@ -1,4 +1,3 @@
-using FluentValidation;
 using Microsoft.EntityFrameworkCore;
 
 namespace TeamDesk.Services;
@@ -8,9 +7,7 @@ public class CommentService(
     TicketAccess access,
     ActivityService activity,
     NotificationService notifications,
-    IClock clock,
-    IValidator<AddCommentRequest> addValidator,
-    IValidator<EditCommentRequest> editValidator)
+    IClock clock)
 {
     public async Task<IReadOnlyList<CommentDto>> GetForTicketAsync(Guid ticketId, CancellationToken cancellationToken)
     {
@@ -44,7 +41,6 @@ public class CommentService(
 
     public async Task<CommentDto> AddAsync(Guid ticketId, AddCommentRequest request, CancellationToken cancellationToken)
     {
-        await addValidator.ValidateAndThrowAsync(request, cancellationToken);
         var viewer = await access.GetViewerAsync(cancellationToken);
         var ticket = await access.GetVisibleTicketAsync(ticketId, viewer, cancellationToken);
 
@@ -86,7 +82,6 @@ public class CommentService(
 
     public async Task<CommentDto> EditAsync(Guid commentId, EditCommentRequest request, CancellationToken cancellationToken)
     {
-        await editValidator.ValidateAndThrowAsync(request, cancellationToken);
         var comment = await GetOwnCommentAsync(commentId, cancellationToken);
 
         comment.Body = request.Body.Trim();

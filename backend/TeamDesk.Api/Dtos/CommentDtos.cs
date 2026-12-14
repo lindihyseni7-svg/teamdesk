@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 
 namespace TeamDesk.Dtos;
 
@@ -12,6 +13,6 @@ public record CommentDto(
     DateTime? EditedAt,
     IReadOnlyList<AttachmentDto> Attachments);
 
-public record AddCommentRequest(string Body, bool IsInternal = false);
+public record AddCommentRequest([Required, MaxLength(5000)] string Body, bool IsInternal = false);
 
-public record EditCommentRequest(string Body);
+public record EditCommentRequest([Required, MaxLength(5000)] string Body);

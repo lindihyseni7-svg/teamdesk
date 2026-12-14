@@ -1,4 +1,3 @@
-using FluentValidation;
 using Microsoft.EntityFrameworkCore;
 
 namespace TeamDesk.Services;
@@ -8,10 +7,7 @@ public class TicketService(
     TicketAccess access,
     ActivityService activity,
     NotificationService notifications,
-    IClock clock,
-    IValidator<CreateTicketRequest> createValidator,
-    IValidator<UpdateTicketRequest> updateValidator,
-    IValidator<ChangeTicketStatusRequest> statusValidator)
+    IClock clock)
 {
     // ───────────────────────────── Reading ─────────────────────────────
 
@@ -114,7 +110,6 @@ public class TicketService(
 
     public async Task<TicketDetailsDto> CreateAsync(CreateTicketRequest request, CancellationToken cancellationToken)
     {
-        await createValidator.ValidateAndThrowAsync(request, cancellationToken);
         var viewer = await access.GetViewerAsync(cancellationToken);
 
         var customerId = await ResolveCustomerAsync(viewer, request.CustomerId, cancellationToken);
@@ -145,7 +140,6 @@ public class TicketService(
 
     public async Task<TicketDetailsDto> UpdateAsync(Guid id, UpdateTicketRequest request, CancellationToken cancellationToken)
     {
-        await updateValidator.ValidateAndThrowAsync(request, cancellationToken);
         var viewer = await access.GetViewerAsync(cancellationToken);
         var ticket = await access.GetVisibleTicketAsync(id, viewer, cancellationToken);
 
@@ -175,7 +169,6 @@ public class TicketService(
 
     public async Task<TicketDetailsDto> ChangeStatusAsync(Guid id, ChangeTicketStatusRequest request, CancellationToken cancellationToken)
     {
-        await statusValidator.ValidateAndThrowAsync(request, cancellationToken);
         var viewer = await access.GetViewerAsync(cancellationToken);
         var ticket = await access.GetVisibleTicketAsync(id, viewer, cancellationToken);
 

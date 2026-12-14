@@ -1,4 +1,3 @@
-using FluentValidation;
 using Microsoft.EntityFrameworkCore;
 
 namespace TeamDesk.Services;
@@ -6,7 +5,7 @@ namespace TeamDesk.Services;
 /// <summary>
 /// Categories are never deleted, only deactivated: old tickets still point at them.
 /// </summary>
-public class CategoryService(AppDbContext db, IValidator<SaveCategoryRequest> validator)
+public class CategoryService(AppDbContext db)
 {
     public async Task<IReadOnlyList<CategoryDto>> GetAllAsync(bool includeInactive, CancellationToken cancellationToken)
     {
@@ -35,7 +34,6 @@ public class CategoryService(AppDbContext db, IValidator<SaveCategoryRequest> va
 
     public async Task<CategoryDto> CreateAsync(SaveCategoryRequest request, CancellationToken cancellationToken)
     {
-        await validator.ValidateAndThrowAsync(request, cancellationToken);
         await EnsureValidAsync(request, null, cancellationToken);
 
         var category = new Category
@@ -52,8 +50,6 @@ public class CategoryService(AppDbContext db, IValidator<SaveCategoryRequest> va
 
     public async Task<CategoryDto> UpdateAsync(int id, SaveCategoryRequest request, CancellationToken cancellationToken)
     {
-        await validator.ValidateAndThrowAsync(request, cancellationToken);
-
         var category = await db.Categories.FirstOrDefaultAsync(c => c.Id == id, cancellationToken)
             ?? throw new NotFoundException("Category not found.");
         await EnsureValidAsync(request, id, cancellationToken);

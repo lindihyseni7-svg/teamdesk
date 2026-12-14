@@ -28,8 +28,7 @@ public class CommentServiceTests
 
         var access = new TicketAccess(_db, _currentUser);
         _sut = new CommentService(_db, access, new ActivityService(_db, _currentUser, _clock),
-            TestServices.Notifications(_db, _currentUser, _clock), _clock,
-            new AddCommentRequestValidator(), new EditCommentRequestValidator());
+            TestServices.Notifications(_db, _currentUser, _clock), _clock);
     }
 
     [Fact]

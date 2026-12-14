@@ -1,9 +1,8 @@
-using FluentValidation;
 using Microsoft.EntityFrameworkCore;
 
 namespace TeamDesk.Services;
 
-public class SlaPolicyService(AppDbContext db, IValidator<UpdateSlaPolicyRequest> validator)
+public class SlaPolicyService(AppDbContext db)
 {
     public async Task<IReadOnlyList<SlaPolicyDto>> GetAllAsync(CancellationToken cancellationToken)
     {
@@ -21,7 +20,10 @@ public class SlaPolicyService(AppDbContext db, IValidator<UpdateSlaPolicyRequest
     /// <summary>New targets apply to tickets created from now on. Existing tickets keep their due dates.</summary>
     public async Task<SlaPolicyDto> UpdateAsync(TicketPriority priority, UpdateSlaPolicyRequest request, CancellationToken cancellationToken)
     {
-        await validator.ValidateAndThrowAsync(request, cancellationToken);
+        if (request.ResolutionMinutes < request.FirstResponseMinutes)
+        {
+            throw new BadRequestException("Resolution time cannot be shorter than the first response time.");
+        }
 
         var policy = await db.SlaPolicies.FirstOrDefaultAsync(s => s.Priority == priority, cancellationToken)
             ?? throw new NotFoundException("SLA policy not found.");

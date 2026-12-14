@@ -1,3 +1,5 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace TeamDesk.Dtos;
 
 public record TeamDto(
@@ -19,6 +21,6 @@ public record TeamDetailsDto(
     string? ManagerName,
     IReadOnlyList<TeamMemberDto> Members);
 
-public record SaveTeamRequest(string Name, string? Description, Guid? ManagerId);
+public record SaveTeamRequest([Required, MaxLength(100)] string Name, [MaxLength(500)] string? Description, Guid? ManagerId);
 
 public record AddTeamMemberRequest(Guid UserId);

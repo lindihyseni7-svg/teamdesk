@@ -1,4 +1,3 @@
-using FluentValidation;
 using Microsoft.EntityFrameworkCore;
 
 namespace TeamDesk.Services;
@@ -7,10 +6,7 @@ public class UserService(
     AppDbContext db,
     PasswordHasher passwordHasher,
     ICurrentUser currentUser,
-    IClock clock,
-    IValidator<CreateUserRequest> createValidator,
-    IValidator<UpdateUserRequest> updateValidator,
-    IValidator<ChangeRoleRequest> roleValidator)
+    IClock clock)
 {
     public async Task<PagedResult<UserDto>> GetAllAsync(UserQuery query, CancellationToken cancellationToken)
     {
@@ -43,8 +39,6 @@ public class UserService(
 
     public async Task<UserDto> CreateAsync(CreateUserRequest request, CancellationToken cancellationToken)
     {
-        await createValidator.ValidateAndThrowAsync(request, cancellationToken);
-
         var email = request.Email.Trim().ToLowerInvariant();
         if (await db.Users.AnyAsync(u => u.Email == email, cancellationToken))
         {
@@ -70,8 +64,6 @@ public class UserService(
 
     public async Task<UserDto> UpdateAsync(Guid id, UpdateUserRequest request, CancellationToken cancellationToken)
     {
-        await updateValidator.ValidateAndThrowAsync(request, cancellationToken);
-
         var user = await FindAsync(id, cancellationToken);
         user.FullName = request.FullName.Trim();
         await SetTeamAsync(user, request.TeamId, cancellationToken);
@@ -82,8 +74,6 @@ public class UserService(
 
     public async Task<UserDto> ChangeRoleAsync(Guid id, ChangeRoleRequest request, CancellationToken cancellationToken)
     {
-        await roleValidator.ValidateAndThrowAsync(request, cancellationToken);
-
         if (id == currentUser.Id)
         {
             throw new ConflictException("You cannot change your own role.");

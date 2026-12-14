@@ -29,8 +29,7 @@ public class TicketServiceTests
 
         var access = new TicketAccess(_db, _currentUser);
         _sut = new TicketService(_db, access, new ActivityService(_db, _currentUser, _clock),
-            TestServices.Notifications(_db, _currentUser, _clock), _clock,
-            new CreateTicketRequestValidator(), new UpdateTicketRequestValidator(), new ChangeTicketStatusRequestValidator());
+            TestServices.Notifications(_db, _currentUser, _clock), _clock);
     }
 
     [Fact]

@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 
 namespace TeamDesk.Dtos;
 
@@ -68,15 +69,18 @@ public record TicketQuery(
 
 /// <summary>CustomerId is only used when a staff member opens a ticket for a customer.</summary>
 public record CreateTicketRequest(
-    string Title,
-    string Description,
-    int CategoryId,
+    [Required, MaxLength(200)] string Title,
+    [Required, MaxLength(5000)] string Description,
+    [Range(1, int.MaxValue)] int CategoryId,
     TicketPriority Priority = TicketPriority.Medium,
     Guid? CustomerId = null);
 
-public record UpdateTicketRequest(string Title, string Description, int CategoryId);
+public record UpdateTicketRequest(
+    [Required, MaxLength(200)] string Title,
+    [Required, MaxLength(5000)] string Description,
+    [Range(1, int.MaxValue)] int CategoryId);
 
-public record ChangeTicketStatusRequest(TicketStatus Status, string? Reason = null);
+public record ChangeTicketStatusRequest(TicketStatus Status, [MaxLength(500)] string? Reason = null);
 
 public record ChangeTicketPriorityRequest(TicketPriority Priority);
 

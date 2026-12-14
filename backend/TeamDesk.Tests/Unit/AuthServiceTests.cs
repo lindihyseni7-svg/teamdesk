@@ -1,6 +1,5 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
-using FluentValidation;
 
 namespace TeamDesk.Tests;
 
@@ -31,11 +30,7 @@ public class AuthServiceTests
             new PasswordHasher(),
             new TokenService(jwt, _clock),
             _currentUser,
-            _clock,
-            new RegisterRequestValidator(),
-            new LoginRequestValidator(),
-            new UpdateProfileRequestValidator(),
-            new ChangePasswordRequestValidator());
+            _clock);
     }
 
     [Fact]
@@ -60,10 +55,13 @@ public class AuthServiceTests
     }
 
     [Fact]
-    public async Task Register_WithWeakPassword_ThrowsValidation()
+    public async Task ChangePassword_ToTheSamePassword_ThrowsBadRequest()
     {
-        await Assert.ThrowsAsync<ValidationException>(() =>
-            _sut.RegisterAsync(new RegisterRequest("Ana", "ana@example.com", "weak"), default));
+        var registered = await _sut.RegisterAsync(new RegisterRequest("Ana", "ana@example.com", Password), default);
+        _currentUser.Id = registered.Response.User.Id;
+
+        await Assert.ThrowsAsync<BadRequestException>(() =>
+            _sut.ChangePasswordAsync(new ChangePasswordRequest(Password, Password), default));
     }
 
     [Fact]

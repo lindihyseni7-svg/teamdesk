@@ -1,4 +1,3 @@
-using FluentValidation;
 using Microsoft.EntityFrameworkCore;
 
 namespace TeamDesk.Services;
@@ -8,18 +7,12 @@ public class AuthService(
     PasswordHasher passwordHasher,
     TokenService tokenService,
     ICurrentUser currentUser,
-    IClock clock,
-    IValidator<RegisterRequest> registerValidator,
-    IValidator<LoginRequest> loginValidator,
-    IValidator<UpdateProfileRequest> updateProfileValidator,
-    IValidator<ChangePasswordRequest> changePasswordValidator)
+    IClock clock)
 {
     private const string InvalidCredentials = "Invalid email or password.";
 
     public async Task<AuthResult> RegisterAsync(RegisterRequest request, CancellationToken cancellationToken)
     {
-        await registerValidator.ValidateAndThrowAsync(request, cancellationToken);
-
         var email = NormalizeEmail(request.Email);
         if (await db.Users.AnyAsync(u => u.Email == email, cancellationToken))
         {
@@ -43,8 +36,6 @@ public class AuthService(
 
     public async Task<AuthResult> LoginAsync(LoginRequest request, CancellationToken cancellationToken)
     {
-        await loginValidator.ValidateAndThrowAsync(request, cancellationToken);
-
         var email = NormalizeEmail(request.Email);
         var user = await db.Users.FirstOrDefaultAsync(u => u.Email == email, cancellationToken);
 
@@ -118,8 +109,6 @@ public class AuthService(
 
     public async Task<CurrentUserDto> UpdateProfileAsync(UpdateProfileRequest request, CancellationToken cancellationToken)
     {
-        await updateProfileValidator.ValidateAndThrowAsync(request, cancellationToken);
-
         var user = await GetCurrentUserEntityAsync(cancellationToken);
         user.FullName = request.FullName.Trim();
         await db.SaveChangesAsync(cancellationToken);
@@ -129,7 +118,10 @@ public class AuthService(
 
     public async Task ChangePasswordAsync(ChangePasswordRequest request, CancellationToken cancellationToken)
     {
-        await changePasswordValidator.ValidateAndThrowAsync(request, cancellationToken);
+        if (request.NewPassword == request.CurrentPassword)
+        {
+            throw new BadRequestException("New password must be different from the current one.");
+        }
 
         var user = await GetCurrentUserEntityAsync(cancellationToken);
         if (!passwordHasher.Verify(user.PasswordHash, request.CurrentPassword))

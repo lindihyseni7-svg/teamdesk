@@ -11,8 +11,7 @@ public class UserServiceTests
 
     public UserServiceTests()
     {
-        _sut = new UserService(_db, new PasswordHasher(), _admin, _clock,
-            new CreateUserRequestValidator(), new UpdateUserRequestValidator(), new ChangeRoleRequestValidator());
+        _sut = new UserService(_db, new PasswordHasher(), _admin, _clock);
     }
 
     [Fact]
