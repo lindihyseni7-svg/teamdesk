@@ -6,6 +6,7 @@ using TeamDesk.Infrastructure.Common;
 using TeamDesk.Infrastructure.Identity;
 using TeamDesk.Infrastructure.Persistence;
 using TeamDesk.Infrastructure.Persistence.Seed;
+using TeamDesk.Infrastructure.Storage;
 
 namespace TeamDesk.Infrastructure;
 
@@ -30,6 +31,9 @@ public static class DependencyInjection
         services.AddSingleton<IClock, SystemClock>();
         services.AddSingleton<IPasswordHasher, PasswordHasher>();
         services.AddScoped<ITokenService, TokenService>();
+
+        services.Configure<StorageOptions>(configuration.GetSection(StorageOptions.SectionName));
+        services.AddSingleton<IFileStorage, LocalFileStorage>();
 
         services.AddScoped<DevDataSeeder>();
 

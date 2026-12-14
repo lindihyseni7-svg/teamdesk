@@ -42,7 +42,7 @@ Planning and module-by-module documentation (in Albanian) is in [`docs/`](docs/)
 - [x] Authentication with JWT, refresh tokens, roles and permissions
 - [x] Users, teams, categories and SLA administration
 - [x] Tickets with workflow and assignment
-- [ ] Comments and attachments
+- [x] Comments and attachments
 - [x] Activity log
 - [ ] Notifications and email
 - [ ] SLA monitoring and escalation (background jobs)
