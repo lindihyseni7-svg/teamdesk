@@ -1,4 +1,7 @@
-namespace TeamDesk.Security;
+using Microsoft.AspNetCore.Authorization;
+using static TeamDesk.Common.Permissions;
+
+namespace TeamDesk.Common;
 
 /// <summary>
 /// Everything a user can do is described by a permission. Controllers ask for permissions,
@@ -31,3 +34,34 @@ public static class Permissions
         .Select(f => (string)f.GetRawConstantValue()!)
         .ToList();
 }
+
+public static class RolePermissions
+{
+    private static readonly IReadOnlyDictionary<UserRole, HashSet<string>> Map = new Dictionary<UserRole, HashSet<string>>
+    {
+        [UserRole.Customer] = [TicketsCreate],
+
+        [UserRole.Agent] =
+        [
+            TicketsCreate, TicketsViewTeam, TicketsClaim, CommentsInternal,
+            ActivityView, TeamsView, SlaView
+        ],
+
+        [UserRole.Manager] =
+        [
+            TicketsViewAll, TicketsViewTeam, TicketsAssign, TicketsManage, CommentsInternal,
+            ActivityView, UsersView, TeamsView, TeamMembersManage, SlaView, DashboardOverview
+        ],
+
+        [UserRole.Admin] = [.. Permissions.All]
+    };
+
+    public static bool Has(UserRole role, string permission) =>
+        Map.TryGetValue(role, out var permissions) && permissions.Contains(permission);
+
+    public static IReadOnlyCollection<string> For(UserRole role) =>
+        Map.TryGetValue(role, out var permissions) ? permissions : [];
+}
+
+/// <summary>Usage: <c>[HasPermission(Permissions.UsersManage)]</c>. Each permission is registered as a policy.</summary>
+public class HasPermissionAttribute(string permission) : AuthorizeAttribute(policy: permission);

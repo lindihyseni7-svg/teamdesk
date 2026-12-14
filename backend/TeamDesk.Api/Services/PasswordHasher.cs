@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Identity;
 
-namespace TeamDesk.Security;
+namespace TeamDesk.Services;
 
 /// <summary>Uses the ASP.NET Core Identity hasher (PBKDF2 with salt) without the rest of Identity.</summary>
 public class PasswordHasher

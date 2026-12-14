@@ -1,6 +1,14 @@
 using System.Security.Claims;
 
-namespace TeamDesk.Security;
+namespace TeamDesk.Common;
+
+/// <summary>The user who sent the current request (read from the JWT by CurrentUser below).</summary>
+public interface ICurrentUser
+{
+    Guid Id { get; }
+    UserRole Role { get; }
+    bool IsAuthenticated { get; }
+}
 
 public class CurrentUser(IHttpContextAccessor httpContextAccessor) : ICurrentUser
 {
