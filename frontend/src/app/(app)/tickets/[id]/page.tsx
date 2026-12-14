@@ -11,7 +11,7 @@ import { TicketActions } from "@/components/tickets/TicketActions";
 import { OverdueBadge, PriorityBadge, StatusBadge } from "@/components/tickets/TicketBadges";
 import { ErrorMessage, Spinner } from "@/components/ui/Feedback";
 import { Card } from "@/components/ui/Layout";
-import { useApi } from "@/hooks/useApi";
+import { useApi } from "@/lib/useApi";
 import { useAuth } from "@/lib/auth";
 import { formatDate } from "@/lib/format";
 import { Permissions } from "@/lib/permissions";

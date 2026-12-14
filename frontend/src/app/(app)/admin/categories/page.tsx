@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { ErrorMessage, Spinner } from "@/components/ui/Feedback";
 import { Input, Select } from "@/components/ui/Form";
 import { Badge, Card, PageHeader } from "@/components/ui/Layout";
-import { useApi } from "@/hooks/useApi";
+import { useApi } from "@/lib/useApi";
 import { api } from "@/lib/api";
 import type { Category, Team } from "@/lib/types";
 

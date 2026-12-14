@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { ErrorMessage } from "@/components/ui/Feedback";
 import { Field, Input, Select, Textarea } from "@/components/ui/Form";
 import { Card, PageHeader } from "@/components/ui/Layout";
-import { useApi } from "@/hooks/useApi";
+import { useApi } from "@/lib/useApi";
 import { api } from "@/lib/api";
 import { PRIORITIES, type Category, type TicketDetails, type TicketPriority } from "@/lib/types";
 

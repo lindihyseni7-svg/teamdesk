@@ -7,7 +7,7 @@ import { ErrorMessage, Spinner } from "@/components/ui/Feedback";
 import { Field, Input, Textarea } from "@/components/ui/Form";
 import { PageHeader } from "@/components/ui/Layout";
 import { Modal } from "@/components/ui/Modal";
-import { useApi } from "@/hooks/useApi";
+import { useApi } from "@/lib/useApi";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { Permissions } from "@/lib/permissions";

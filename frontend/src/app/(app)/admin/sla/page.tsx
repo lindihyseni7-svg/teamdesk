@@ -6,7 +6,7 @@ import { ErrorMessage, Spinner, SuccessMessage } from "@/components/ui/Feedback"
 import { Input } from "@/components/ui/Form";
 import { Card, PageHeader } from "@/components/ui/Layout";
 import { PriorityBadge } from "@/components/tickets/TicketBadges";
-import { useApi } from "@/hooks/useApi";
+import { useApi } from "@/lib/useApi";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { formatMinutes } from "@/lib/format";
