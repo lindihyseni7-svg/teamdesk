@@ -26,7 +26,7 @@ public static class TicketWorkflow
     {
         if (!CanMove(from, to))
         {
-            throw new DomainException($"A ticket cannot move from {from} to {to}.");
+            throw new ConflictException($"A ticket cannot move from {from} to {to}.");
         }
     }
 }

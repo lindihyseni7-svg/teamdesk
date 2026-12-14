@@ -2,13 +2,6 @@ using Microsoft.Extensions.Options;
 
 namespace TeamDesk.Services;
 
-public class StorageOptions
-{
-    public const string SectionName = "Storage";
-
-    public string RootPath { get; set; } = "uploads";
-}
-
 /// <summary>Saves files in a folder, grouped by month: uploads/2026/12/&lt;guid&gt;.png</summary>
 public class FileStorage(IOptions<StorageOptions> options, IClock clock)
 {

@@ -17,7 +17,6 @@ public class GlobalExceptionHandler(IProblemDetailsService problemDetailsService
             ConflictException => Problem(StatusCodes.Status409Conflict, "Conflict", exception.Message),
             UnauthorizedException => Problem(StatusCodes.Status401Unauthorized, "Unauthorized", exception.Message),
             ForbiddenException => Problem(StatusCodes.Status403Forbidden, "Forbidden", exception.Message),
-            DomainException => Problem(StatusCodes.Status409Conflict, "Conflict", exception.Message),
             DbUpdateConcurrencyException => Problem(StatusCodes.Status409Conflict, "Conflict",
                 "Someone else changed this item at the same time. Reload it and try again."),
             _ => Problem(StatusCodes.Status500InternalServerError, "Server error", "An unexpected error occurred.")

@@ -12,7 +12,7 @@ public class AuthController(AuthService auth) : ControllerBase
 
     [HttpPost("register")]
     [AllowAnonymous]
-    [EnableRateLimiting(SecurityExtensions.AuthRateLimitPolicy)]
+    [EnableRateLimiting("auth")] // max 5 tries per minute, see Program.cs
     [ProducesResponseType<AuthResponse>(StatusCodes.Status201Created)]
     [ProducesResponseType<ValidationProblemDetails>(StatusCodes.Status400BadRequest)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status409Conflict)]
@@ -25,7 +25,7 @@ public class AuthController(AuthService auth) : ControllerBase
 
     [HttpPost("login")]
     [AllowAnonymous]
-    [EnableRateLimiting(SecurityExtensions.AuthRateLimitPolicy)]
+    [EnableRateLimiting("auth")] // max 5 tries per minute, see Program.cs
     [ProducesResponseType<AuthResponse>(StatusCodes.Status200OK)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status401Unauthorized)]
     public async Task<IActionResult> Login(LoginRequest request, CancellationToken cancellationToken)

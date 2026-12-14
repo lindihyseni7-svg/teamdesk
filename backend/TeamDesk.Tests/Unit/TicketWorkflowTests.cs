@@ -52,7 +52,7 @@ public class TicketWorkflowTests
     {
         var ticket = new Ticket { Status = TicketStatus.Closed };
 
-        Assert.Throws<DomainException>(() => ticket.ChangeStatus(TicketStatus.Open, Now));
+        Assert.Throws<ConflictException>(() => ticket.ChangeStatus(TicketStatus.Open, Now));
     }
 
     [Fact]
