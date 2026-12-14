@@ -6,6 +6,7 @@ using TeamDesk.Application.Common.Interfaces;
 using TeamDesk.Domain.Enums;
 using TeamDesk.Infrastructure.Identity;
 using TeamDesk.Infrastructure.Persistence;
+using TeamDesk.UnitTests.Common;
 using FluentValidation;
 
 namespace TeamDesk.UnitTests.Auth;
@@ -15,16 +16,13 @@ public class AuthServiceTests
     private const string Password = "Secret123";
 
     private readonly AppDbContext _db;
-    private readonly FakeClock _clock = new() { UtcNow = new DateTime(2026, 12, 14, 9, 0, 0, DateTimeKind.Utc) };
-    private readonly FakeCurrentUser _currentUser = new();
+    private readonly FakeClock _clock = new();
+    private readonly FakeCurrentUser _currentUser = new() { Role = UserRole.Customer };
     private readonly AuthService _sut;
 
     public AuthServiceTests()
     {
-        var options = new DbContextOptionsBuilder<AppDbContext>()
-            .UseInMemoryDatabase(Guid.NewGuid().ToString())
-            .Options;
-        _db = new AppDbContext(options);
+        _db = TestDb.Create();
 
         var jwt = Options.Create(new JwtOptions
         {
@@ -137,17 +135,5 @@ public class AuthServiceTests
 
         await _sut.LoginAsync(new LoginRequest("ana@example.com", "NewSecret456"), default);
         await Assert.ThrowsAsync<UnauthorizedException>(() => _sut.RefreshAsync(registered.RefreshToken, default));
-    }
-
-    private class FakeClock : IClock
-    {
-        public DateTime UtcNow { get; set; }
-    }
-
-    private class FakeCurrentUser : ICurrentUser
-    {
-        public Guid Id { get; set; }
-        public UserRole Role { get; set; } = UserRole.Customer;
-        public bool IsAuthenticated => Id != Guid.Empty;
     }
 }
