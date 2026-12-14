@@ -40,7 +40,7 @@ Planning documents (requirements, ER diagram, API design) are in [`docs/`](docs/
 
 - [x] Solution setup, PostgreSQL with Docker, first migration, Swagger, health check
 - [x] Authentication with JWT, refresh tokens, roles and permissions
-- [ ] Users, teams, categories and SLA administration
+- [x] Users, teams, categories and SLA administration
 - [ ] Tickets with workflow and assignment
 - [ ] Comments and attachments
 - [ ] Activity log
