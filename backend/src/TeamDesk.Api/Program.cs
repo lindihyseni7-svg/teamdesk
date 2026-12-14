@@ -10,7 +10,7 @@ builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddApi(builder.Configuration);
 builder.Services.AddJwtAuthentication(builder.Configuration);
 builder.Services.AddPermissionAuthorization();
-builder.Services.AddAuthRateLimiting();
+builder.Services.AddAuthRateLimiting(builder.Configuration);
 
 var app = builder.Build();
 
