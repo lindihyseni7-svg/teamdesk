@@ -44,6 +44,8 @@ public static class DependencyInjection
         if (configuration.GetValue("Jobs:Enabled", true))
         {
             services.AddHostedService<EmailOutboxJob>();
+            services.AddHostedService<SlaMonitorJob>();
+            services.AddHostedService<AutoCloseJob>();
         }
 
         services.AddScoped<DevDataSeeder>();

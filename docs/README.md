@@ -11,3 +11,4 @@ Një dokument për secilin modul, në rendin si u ndërtua. Lexoji me radhë.
 | 4 | [Tiketat](04-tiketat.md) | Workflow, caktimi, activity log, concurrency |
 | 5 | [Komentet dhe attachments](05-komentet-attachments.md) | Shënime të brendshme, upload i sigurt |
 | 6 | [Njoftimet dhe email](06-njoftimet-email.md) | Outbox pattern, background job, Mailpit |
+| 7 | [SLA dhe jobs](07-sla-jobs.md) | Eskalimi, auto-close, PeriodicJob |
