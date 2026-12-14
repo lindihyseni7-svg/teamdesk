@@ -2,6 +2,7 @@ using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
 using TeamDesk.Application.Auth;
 using TeamDesk.Application.SlaPolicies;
+using TeamDesk.Application.Users;
 
 namespace TeamDesk.Application;
 
@@ -13,6 +14,7 @@ public static class DependencyInjection
 
         services.AddScoped<IAuthService, AuthService>();
         services.AddScoped<ISlaPolicyService, SlaPolicyService>();
+        services.AddScoped<IUserService, UserService>();
 
         return services;
     }
