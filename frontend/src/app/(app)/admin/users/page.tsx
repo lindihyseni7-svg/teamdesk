@@ -7,6 +7,7 @@ import { Field, Input, Select } from "@/components/ui/Form";
 import { Badge, Card, PageHeader } from "@/components/ui/Layout";
 import { Modal } from "@/components/ui/Modal";
 import { Pagination } from "@/components/ui/Pagination";
+import { PageTip } from "@/components/guide/PageTip";
 import { useApi } from "@/lib/useApi";
 import { api, toQueryString } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
@@ -45,6 +46,7 @@ export default function UsersPage() {
         description="Everyone who can sign in to TeamDesk."
         actions={canManage && <Button onClick={() => setIsCreateOpen(true)}>Add user</Button>}
       />
+      <PageTip page="users" />
 
       <Card padded={false}>
         <div className="flex flex-wrap gap-3 border-b border-slate-100 p-4">

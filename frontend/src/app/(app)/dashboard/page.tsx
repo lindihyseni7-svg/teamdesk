@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { WelcomeGuide } from "@/components/guide/WelcomeGuide";
 import { BreakdownList } from "@/components/dashboard/BreakdownList";
 import { DailyChart } from "@/components/dashboard/DailyChart";
 import { StatCard } from "@/components/dashboard/StatCard";
@@ -17,6 +18,7 @@ export default function DashboardPage() {
   return (
     <>
       <PageHeader title={`Hello, ${user?.fullName.split(" ")[0]}`} description="Here is what is happening with your tickets." />
+      <WelcomeGuide />
       <MyNumbers />
       {can(Permissions.DashboardOverview) && <TeamOverview />}
     </>

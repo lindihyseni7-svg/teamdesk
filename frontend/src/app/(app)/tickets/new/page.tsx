@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { ErrorMessage } from "@/components/ui/Feedback";
 import { Field, Input, Select, Textarea } from "@/components/ui/Form";
 import { Card, PageHeader } from "@/components/ui/Layout";
+import { PageTip } from "@/components/guide/PageTip";
 import { useApi } from "@/lib/useApi";
 import { api } from "@/lib/api";
 import { PRIORITIES, type Category, type TicketDetails, type TicketPriority } from "@/lib/types";
@@ -51,6 +52,7 @@ export default function NewTicketPage() {
   return (
     <>
       <PageHeader title="New ticket" description="Tell us what went wrong. We will answer as soon as we can." />
+      <PageTip page="newTicket" />
 
       <Card className="max-w-2xl">
         <form onSubmit={submit} className="space-y-5">

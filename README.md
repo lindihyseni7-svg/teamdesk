@@ -44,6 +44,7 @@ Documentation (in Albanian) with a 5-minute overview and a map of where each fea
 - **SLA tracking**: deadlines per priority, automatic escalation of overdue tickets, auto-close of resolved tickets after 3 days
 - **Notifications**: in-app bell plus emails sent reliably through an outbox table and a background job
 - **Ticket workflow** enforced on the server: Open → In progress → Resolved → Closed, with reopen and close reasons
+- **Built-in onboarding**: a role-specific "what you can do" guide on the dashboard, a short tip on every page and a Help page, so first-time users know where to start
 - Optimistic concurrency (PostgreSQL `xmin`), so two agents cannot overwrite each other's changes
 
 ## Security highlights

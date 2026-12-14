@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { EmptyState, ErrorMessage, Spinner } from "@/components/ui/Feedback";
 import { Card, PageHeader } from "@/components/ui/Layout";
 import { Pagination } from "@/components/ui/Pagination";
+import { PageTip } from "@/components/guide/PageTip";
 import { useApi } from "@/lib/useApi";
 import { api } from "@/lib/api";
 import { timeAgo } from "@/lib/format";
@@ -40,6 +41,7 @@ export default function NotificationsPage() {
           </>
         }
       />
+      <PageTip page="notifications" />
 
       <ErrorMessage message={error} />
       {isLoading && !data ? (

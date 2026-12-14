@@ -21,6 +21,17 @@ Browser ──► Frontend (Next.js, localhost:3000) ──► Backend (ASP.NET 
 - Backend-i ka logjikën dhe sigurinë. Frontend-i vetëm shfaq.
 - PostgreSQL ruan të dhënat.
 
+## Udhëzimi brenda aplikacionit
+
+Kush s'e njeh TeamDesk e mëson brenda aplikacionit:
+
+- **Login:** një fjali se çka është TeamDesk dhe çka bën secili rol demo.
+- **Dashboard:** kartela "What you can do in TeamDesk", me 4 hapa dhe linqe sipas rolit.
+- **Çdo faqe:** një kuti blu që shpjegon faqen për rolin tënd. "Hide tips" i fsheh kudo (ruhet në browser).
+- **Help** (në sidebar): rolet, jeta e tiketës, prioritetet dhe afatet, fjalët kryesore.
+
+Të gjitha tekstet janë në një file, `frontend/src/lib/guide.ts`. Kur ndryshon një tekst atje, ndryshon kudo.
+
 ## Folderat e backend-it
 
 ```

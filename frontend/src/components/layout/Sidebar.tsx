@@ -19,6 +19,11 @@ const mainLinks: NavItem[] = [
   { href: "/notifications", label: "Notifications" },
 ];
 
+const bottomLinks: NavItem[] = [
+  { href: "/help", label: "Help: how TeamDesk works" },
+  { href: "/profile", label: "My profile" },
+];
+
 const adminLinks: NavItem[] = [
   { href: "/admin/users", label: "Users", permission: Permissions.UsersView },
   { href: "/admin/teams", label: "Teams", permission: Permissions.TeamsView },
@@ -35,7 +40,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
 
   // The active link is the longest one that matches the URL,
   // so on "/tickets/new" only "New ticket" lights up, not "Tickets".
-  const allLinks = [...mainLinks, ...adminLinks, { href: "/profile", label: "" }];
+  const allLinks = [...mainLinks, ...adminLinks, ...bottomLinks];
   const activeHref = allLinks
     .map((item) => item.href)
     .filter((href) => pathname === href || pathname.startsWith(`${href}/`))
@@ -74,7 +79,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
         </div>
       )}
 
-      <div className="mt-auto">{renderLinks([{ href: "/profile", label: "My profile" }])}</div>
+      <div className="mt-auto space-y-1">{renderLinks(bottomLinks)}</div>
     </nav>
   );
 }

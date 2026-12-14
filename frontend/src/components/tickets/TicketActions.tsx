@@ -62,6 +62,14 @@ export function TicketActions({ ticket, onChanged }: Props) {
 
   const hasButtons = Object.values(show).some(Boolean);
 
+  /** Explains why there are no buttons, so the box is never just empty. */
+  const nothingToDoText = () => {
+    if (ticket.status === "Closed") return "This ticket is closed. Nothing is left to do.";
+    if (isCustomer) return "Our team is working on your ticket. You will get a notification when something changes.";
+    if (!ticket.assigneeId) return "This ticket belongs to another team. Its agents or a manager can take it.";
+    return `Only ${ticket.assigneeName} (the assigned agent) or a manager can change the status.`;
+  };
+
   return (
     <div className="space-y-4">
       <ErrorMessage message={error} />
@@ -102,7 +110,7 @@ export function TicketActions({ ticket, onChanged }: Props) {
       {!isCustomer && <PrioritySelect ticket={ticket} disabled={ticket.status === "Closed"} onChange={run} />}
       {can(Permissions.TicketsAssign) && ticket.status !== "Closed" && <AssigneeSelect ticket={ticket} onChange={run} />}
 
-      {isCustomer && !hasButtons && <p className="text-sm text-slate-500">Our team is working on your ticket.</p>}
+      {!hasButtons && <p className="text-sm text-slate-500">{nothingToDoText()}</p>}
 
       <CloseWithReasonModal
         open={isCloseOpen}
