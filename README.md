@@ -46,7 +46,7 @@ Planning and module-by-module documentation (in Albanian) is in [`docs/`](docs/)
 - [x] Activity log
 - [x] Notifications and email (outbox pattern)
 - [x] SLA monitoring and escalation (background jobs)
-- [ ] Dashboard and reports
+- [x] Dashboard and reports
 - [ ] Next.js frontend
 - [ ] Integration tests and CI with GitHub Actions
 - [ ] Deployment and demo accounts
@@ -71,6 +71,8 @@ The API applies migrations on startup in development. Swagger UI opens at `http:
 | Manager | manager@teamdesk.test | Demo123! |
 | Agent | agent@teamdesk.test | Demo123! |
 | Customer | customer@teamdesk.test | Demo123! |
+
+The API seeds 8 users, 2 teams and 40 realistic tickets from the last 30 days on first start.
 
 In Swagger, call `POST /api/auth/login`, copy the `accessToken`, click **Authorize** and paste it.
 
