@@ -20,7 +20,13 @@ public class FakeCurrentUser : ICurrentUser
 public static class TestDb
 {
     /// <summary>A fresh in-memory database for every test, so tests never affect each other.</summary>
-    public static AppDbContext Create() => new(new DbContextOptionsBuilder<AppDbContext>()
-        .UseInMemoryDatabase(Guid.NewGuid().ToString())
-        .Options);
+    public static AppDbContext Create()
+    {
+        var db = new AppDbContext(new DbContextOptionsBuilder<AppDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options);
+
+        db.Database.EnsureCreated(); // adds the seed data, e.g. the 4 SLA policies
+        return db;
+    }
 }

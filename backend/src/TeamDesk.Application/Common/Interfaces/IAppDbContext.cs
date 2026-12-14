@@ -10,6 +10,8 @@ public interface IAppDbContext
     DbSet<Team> Teams { get; }
     DbSet<Category> Categories { get; }
     DbSet<SlaPolicy> SlaPolicies { get; }
+    DbSet<Ticket> Tickets { get; }
+    DbSet<ActivityLog> ActivityLogs { get; }
 
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
 }
