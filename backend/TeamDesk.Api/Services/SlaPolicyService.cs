@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace TeamDesk.Services;
 
-public class SlaPolicyService(IAppDbContext db, IValidator<UpdateSlaPolicyRequest> validator) : ISlaPolicyService
+public class SlaPolicyService(AppDbContext db, IValidator<UpdateSlaPolicyRequest> validator)
 {
     public async Task<IReadOnlyList<SlaPolicyDto>> GetAllAsync(CancellationToken cancellationToken)
     {

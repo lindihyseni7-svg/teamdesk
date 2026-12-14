@@ -3,11 +3,11 @@ using Microsoft.EntityFrameworkCore;
 namespace TeamDesk.Services;
 
 public class AttachmentService(
-    IAppDbContext db,
+    AppDbContext db,
     TicketAccess access,
-    IFileStorage storage,
-    IActivityService activity,
-    IClock clock) : IAttachmentService
+    FileStorage storage,
+    ActivityService activity,
+    IClock clock)
 {
     public const long MaxFileSizeBytes = 5 * 1024 * 1024; // 5 MB
 

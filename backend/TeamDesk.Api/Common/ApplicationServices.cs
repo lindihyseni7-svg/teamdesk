@@ -9,19 +9,19 @@ public static class ApplicationServices
     {
         services.AddValidatorsFromAssembly(typeof(ApplicationServices).Assembly);
 
-        services.AddScoped<IAuthService, AuthService>();
-        services.AddScoped<ISlaPolicyService, SlaPolicyService>();
-        services.AddScoped<IUserService, UserService>();
-        services.AddScoped<ITeamService, TeamService>();
-        services.AddScoped<ICategoryService, CategoryService>();
-        services.AddScoped<IActivityService, ActivityService>();
-        services.AddScoped<INotificationService, NotificationService>();
+        services.AddScoped<AuthService>();
+        services.AddScoped<SlaPolicyService>();
+        services.AddScoped<UserService>();
+        services.AddScoped<TeamService>();
+        services.AddScoped<CategoryService>();
+        services.AddScoped<ActivityService>();
+        services.AddScoped<NotificationService>();
         services.AddScoped<TicketAccess>();
-        services.AddScoped<ITicketService, TicketService>();
-        services.AddScoped<ICommentService, CommentService>();
-        services.AddScoped<IAttachmentService, AttachmentService>();
-        services.AddScoped<ISlaMonitorService, SlaMonitorService>();
-        services.AddScoped<IDashboardService, DashboardService>();
+        services.AddScoped<TicketService>();
+        services.AddScoped<CommentService>();
+        services.AddScoped<AttachmentService>();
+        services.AddScoped<SlaMonitorService>();
+        services.AddScoped<DashboardService>();
 
         return services;
     }

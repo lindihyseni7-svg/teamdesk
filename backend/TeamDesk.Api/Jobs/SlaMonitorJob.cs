@@ -11,7 +11,7 @@ public class SlaMonitorJob(IServiceScopeFactory scopeFactory, ILogger<SlaMonitor
 
     protected override async Task RunAsync(IServiceProvider services, CancellationToken cancellationToken)
     {
-        var escalated = await services.GetRequiredService<ISlaMonitorService>().EscalateOverdueTicketsAsync(cancellationToken);
+        var escalated = await services.GetRequiredService<SlaMonitorService>().EscalateOverdueTicketsAsync(cancellationToken);
         if (escalated > 0)
         {
             logger.LogInformation("Escalated {Count} overdue tickets", escalated);

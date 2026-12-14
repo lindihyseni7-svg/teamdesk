@@ -5,7 +5,7 @@ namespace TeamDesk.Controllers;
 [ApiController]
 [Route("api/activity")]
 [HasPermission(Permissions.ActivityViewAll)]
-public class ActivityController(IActivityService activity) : ControllerBase
+public class ActivityController(ActivityService activity) : ControllerBase
 {
     /// <summary>The global audit log for admins, newest first.</summary>
     [HttpGet]

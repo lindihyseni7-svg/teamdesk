@@ -6,7 +6,7 @@ namespace TeamDesk.Services;
 /// <summary>
 /// Categories are never deleted, only deactivated: old tickets still point at them.
 /// </summary>
-public class CategoryService(IAppDbContext db, IValidator<SaveCategoryRequest> validator) : ICategoryService
+public class CategoryService(AppDbContext db, IValidator<SaveCategoryRequest> validator)
 {
     public async Task<IReadOnlyList<CategoryDto>> GetAllAsync(bool includeInactive, CancellationToken cancellationToken)
     {

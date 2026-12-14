@@ -4,14 +4,14 @@ using Microsoft.EntityFrameworkCore;
 namespace TeamDesk.Services;
 
 public class TicketService(
-    IAppDbContext db,
+    AppDbContext db,
     TicketAccess access,
-    IActivityService activity,
-    INotificationService notifications,
+    ActivityService activity,
+    NotificationService notifications,
     IClock clock,
     IValidator<CreateTicketRequest> createValidator,
     IValidator<UpdateTicketRequest> updateValidator,
-    IValidator<ChangeTicketStatusRequest> statusValidator) : ITicketService
+    IValidator<ChangeTicketStatusRequest> statusValidator)
 {
     // ───────────────────────────── Reading ─────────────────────────────
 

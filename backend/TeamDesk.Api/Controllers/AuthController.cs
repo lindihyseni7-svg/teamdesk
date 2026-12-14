@@ -6,7 +6,7 @@ namespace TeamDesk.Controllers;
 
 [ApiController]
 [Route("api/auth")]
-public class AuthController(IAuthService auth) : ControllerBase
+public class AuthController(AuthService auth) : ControllerBase
 {
     private const string RefreshCookie = "td_refresh";
 

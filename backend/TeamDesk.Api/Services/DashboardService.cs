@@ -7,7 +7,7 @@ namespace TeamDesk.Services;
 /// list of timestamps, which keeps the code easy to read. With millions of tickets you would move
 /// them into SQL as well.
 /// </summary>
-public class DashboardService(IAppDbContext db, TicketAccess access, IClock clock) : IDashboardService
+public class DashboardService(AppDbContext db, TicketAccess access, IClock clock)
 {
     public async Task<MyDashboardDto> GetMineAsync(CancellationToken cancellationToken)
     {

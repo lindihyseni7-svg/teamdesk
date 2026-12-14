@@ -10,7 +10,7 @@ public class StorageOptions
 }
 
 /// <summary>Saves files in a folder, grouped by month: uploads/2026/12/&lt;guid&gt;.png</summary>
-public class LocalFileStorage(IOptions<StorageOptions> options, IClock clock) : IFileStorage
+public class FileStorage(IOptions<StorageOptions> options, IClock clock)
 {
     private readonly string _root = Path.GetFullPath(options.Value.RootPath);
 

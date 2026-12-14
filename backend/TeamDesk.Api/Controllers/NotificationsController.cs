@@ -7,7 +7,7 @@ namespace TeamDesk.Controllers;
 [ApiController]
 [Route("api/notifications")]
 [Authorize]
-public class NotificationsController(INotificationService notifications) : ControllerBase
+public class NotificationsController(NotificationService notifications) : ControllerBase
 {
     [HttpGet]
     [ProducesResponseType<PagedResult<NotificationDto>>(StatusCodes.Status200OK)]

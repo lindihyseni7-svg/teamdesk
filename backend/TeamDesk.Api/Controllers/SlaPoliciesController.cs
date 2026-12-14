@@ -4,7 +4,7 @@ namespace TeamDesk.Controllers;
 
 [ApiController]
 [Route("api/sla-policies")]
-public class SlaPoliciesController(ISlaPolicyService slaPolicies) : ControllerBase
+public class SlaPoliciesController(SlaPolicyService slaPolicies) : ControllerBase
 {
     [HttpGet]
     [HasPermission(Permissions.SlaView)]

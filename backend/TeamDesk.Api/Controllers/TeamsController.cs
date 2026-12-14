@@ -4,7 +4,7 @@ namespace TeamDesk.Controllers;
 
 [ApiController]
 [Route("api/teams")]
-public class TeamsController(ITeamService teams) : ControllerBase
+public class TeamsController(TeamService teams) : ControllerBase
 {
     [HttpGet]
     [HasPermission(Permissions.TeamsView)]

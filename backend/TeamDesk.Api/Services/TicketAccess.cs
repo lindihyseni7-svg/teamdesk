@@ -17,7 +17,7 @@ public record Viewer(Guid Id, UserRole Role, int? TeamId)
 ///   Agent    → tickets of their team, or assigned to them
 ///   Manager / Admin → every ticket
 /// </summary>
-public class TicketAccess(IAppDbContext db, ICurrentUser currentUser)
+public class TicketAccess(AppDbContext db, ICurrentUser currentUser)
 {
     public async Task<Viewer> GetViewerAsync(CancellationToken cancellationToken)
     {

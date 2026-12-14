@@ -18,7 +18,7 @@ public class EmailOutboxJob(IServiceScopeFactory scopeFactory, ILogger<EmailOutb
     protected override async Task RunAsync(IServiceProvider services, CancellationToken cancellationToken)
     {
         var db = services.GetRequiredService<AppDbContext>();
-        var sender = services.GetRequiredService<IEmailSender>();
+        var sender = services.GetRequiredService<EmailSender>();
         var clock = services.GetRequiredService<IClock>();
 
         var emails = await db.EmailOutbox

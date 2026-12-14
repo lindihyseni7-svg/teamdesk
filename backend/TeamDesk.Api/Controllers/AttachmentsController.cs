@@ -5,7 +5,7 @@ namespace TeamDesk.Controllers;
 
 [ApiController]
 [Authorize]
-public class AttachmentsController(IAttachmentService attachments) : ControllerBase
+public class AttachmentsController(AttachmentService attachments) : ControllerBase
 {
     [HttpGet("api/tickets/{ticketId:guid}/attachments")]
     [ProducesResponseType<IReadOnlyList<AttachmentDto>>(StatusCodes.Status200OK)]

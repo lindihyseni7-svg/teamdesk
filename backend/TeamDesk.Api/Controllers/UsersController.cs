@@ -4,7 +4,7 @@ namespace TeamDesk.Controllers;
 
 [ApiController]
 [Route("api/users")]
-public class UsersController(IUserService users) : ControllerBase
+public class UsersController(UserService users) : ControllerBase
 {
     [HttpGet]
     [HasPermission(Permissions.UsersView)]

@@ -4,13 +4,13 @@ using Microsoft.EntityFrameworkCore;
 namespace TeamDesk.Services;
 
 public class CommentService(
-    IAppDbContext db,
+    AppDbContext db,
     TicketAccess access,
-    IActivityService activity,
-    INotificationService notifications,
+    ActivityService activity,
+    NotificationService notifications,
     IClock clock,
     IValidator<AddCommentRequest> addValidator,
-    IValidator<EditCommentRequest> editValidator) : ICommentService
+    IValidator<EditCommentRequest> editValidator)
 {
     public async Task<IReadOnlyList<CommentDto>> GetForTicketAsync(Guid ticketId, CancellationToken cancellationToken)
     {

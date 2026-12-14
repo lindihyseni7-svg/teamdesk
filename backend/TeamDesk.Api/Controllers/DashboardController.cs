@@ -5,7 +5,7 @@ namespace TeamDesk.Controllers;
 
 [ApiController]
 [Route("api/dashboard")]
-public class DashboardController(IDashboardService dashboard) : ControllerBase
+public class DashboardController(DashboardService dashboard) : ControllerBase
 {
     [HttpGet("me")]
     [Authorize]

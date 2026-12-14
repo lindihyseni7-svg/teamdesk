@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace TeamDesk.Services;
 
-public class ActivityService(IAppDbContext db, ICurrentUser currentUser, IClock clock) : IActivityService
+public class ActivityService(AppDbContext db, ICurrentUser currentUser, IClock clock)
 {
     public void Log(Ticket ticket, ActivityAction action, string? oldValue = null, string? newValue = null) =>
         Add(ticket, currentUser.Id, action, oldValue, newValue);

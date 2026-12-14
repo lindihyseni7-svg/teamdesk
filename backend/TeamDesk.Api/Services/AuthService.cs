@@ -4,15 +4,15 @@ using Microsoft.EntityFrameworkCore;
 namespace TeamDesk.Services;
 
 public class AuthService(
-    IAppDbContext db,
-    IPasswordHasher passwordHasher,
-    ITokenService tokenService,
+    AppDbContext db,
+    PasswordHasher passwordHasher,
+    TokenService tokenService,
     ICurrentUser currentUser,
     IClock clock,
     IValidator<RegisterRequest> registerValidator,
     IValidator<LoginRequest> loginValidator,
     IValidator<UpdateProfileRequest> updateProfileValidator,
-    IValidator<ChangePasswordRequest> changePasswordValidator) : IAuthService
+    IValidator<ChangePasswordRequest> changePasswordValidator)
 {
     private const string InvalidCredentials = "Invalid email or password.";
 

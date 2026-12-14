@@ -5,7 +5,7 @@ namespace TeamDesk.Controllers;
 
 [ApiController]
 [Route("api/categories")]
-public class CategoriesController(ICategoryService categories, ICurrentUser currentUser) : ControllerBase
+public class CategoriesController(CategoryService categories, ICurrentUser currentUser) : ControllerBase
 {
     /// <summary>Active categories for every signed-in user. Admins can also ask for inactive ones.</summary>
     [HttpGet]

@@ -10,7 +10,7 @@ namespace TeamDesk.Controllers;
 [ApiController]
 [Route("api/tickets")]
 [Authorize]
-public class TicketsController(ITicketService tickets, IActivityService activity) : ControllerBase
+public class TicketsController(TicketService tickets, ActivityService activity) : ControllerBase
 {
     [HttpGet]
     [ProducesResponseType<PagedResult<TicketListItemDto>>(StatusCodes.Status200OK)]

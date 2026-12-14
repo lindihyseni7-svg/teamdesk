@@ -4,10 +4,10 @@ using Microsoft.Extensions.Options;
 namespace TeamDesk.Services;
 
 public class NotificationService(
-    IAppDbContext db,
+    AppDbContext db,
     ICurrentUser currentUser,
     IClock clock,
-    IOptions<AppOptions> appOptions) : INotificationService
+    IOptions<AppOptions> appOptions)
 {
     public async Task NotifyAsync(Guid userId, NotificationType type, string message, Ticket? ticket, bool sendEmail,
         CancellationToken cancellationToken)

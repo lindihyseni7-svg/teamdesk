@@ -7,7 +7,7 @@ using Microsoft.IdentityModel.Tokens;
 
 namespace TeamDesk.Security;
 
-public class TokenService(IOptions<JwtOptions> options, IClock clock) : ITokenService
+public class TokenService(IOptions<JwtOptions> options, IClock clock)
 {
     private readonly JwtOptions _options = options.Value;
 
@@ -46,3 +46,5 @@ public class TokenService(IOptions<JwtOptions> options, IClock clock) : ITokenSe
     public string HashRefreshToken(string token) =>
         Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(token)));
 }
+
+public record AccessToken(string Token, DateTime ExpiresAt);

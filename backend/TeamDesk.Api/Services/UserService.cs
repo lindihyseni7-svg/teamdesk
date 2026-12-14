@@ -4,13 +4,13 @@ using Microsoft.EntityFrameworkCore;
 namespace TeamDesk.Services;
 
 public class UserService(
-    IAppDbContext db,
-    IPasswordHasher passwordHasher,
+    AppDbContext db,
+    PasswordHasher passwordHasher,
     ICurrentUser currentUser,
     IClock clock,
     IValidator<CreateUserRequest> createValidator,
     IValidator<UpdateUserRequest> updateValidator,
-    IValidator<ChangeRoleRequest> roleValidator) : IUserService
+    IValidator<ChangeRoleRequest> roleValidator)
 {
     public async Task<PagedResult<UserDto>> GetAllAsync(UserQuery query, CancellationToken cancellationToken)
     {

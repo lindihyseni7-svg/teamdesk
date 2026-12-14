@@ -11,7 +11,7 @@ public class AutoCloseJob(IServiceScopeFactory scopeFactory, ILogger<AutoCloseJo
 
     protected override async Task RunAsync(IServiceProvider services, CancellationToken cancellationToken)
     {
-        var closed = await services.GetRequiredService<ISlaMonitorService>().AutoCloseResolvedTicketsAsync(cancellationToken);
+        var closed = await services.GetRequiredService<SlaMonitorService>().AutoCloseResolvedTicketsAsync(cancellationToken);
         if (closed > 0)
         {
             logger.LogInformation("Closed {Count} resolved tickets automatically", closed);

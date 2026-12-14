@@ -7,7 +7,7 @@ using MimeKit;
 namespace TeamDesk.Services;
 
 /// <summary>Sends email over SMTP. In development this is Mailpit (http://localhost:8025).</summary>
-public class SmtpEmailSender(IOptions<EmailOptions> options) : IEmailSender
+public class EmailSender(IOptions<EmailOptions> options)
 {
     private readonly EmailOptions _options = options.Value;
 

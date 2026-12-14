@@ -5,7 +5,7 @@ namespace TeamDesk.Controllers;
 
 [ApiController]
 [Authorize]
-public class CommentsController(ICommentService comments) : ControllerBase
+public class CommentsController(CommentService comments) : ControllerBase
 {
     [HttpGet("api/tickets/{ticketId:guid}/comments")]
     [ProducesResponseType<IReadOnlyList<CommentDto>>(StatusCodes.Status200OK)]

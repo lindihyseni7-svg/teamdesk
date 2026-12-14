@@ -15,22 +15,21 @@ public static class InfrastructureServices
             .UseNpgsql(connectionString)
             .UseSnakeCaseNamingConvention());
 
-        services.AddScoped<IAppDbContext>(sp => sp.GetRequiredService<AppDbContext>());
-
+        
         services.AddOptions<JwtOptions>()
             .Bind(configuration.GetSection(JwtOptions.SectionName))
             .Validate(o => o.SigningKey.Length >= 32, "Jwt:SigningKey must be at least 32 characters.")
             .ValidateOnStart();
 
         services.AddSingleton<IClock, SystemClock>();
-        services.AddSingleton<IPasswordHasher, PasswordHasher>();
-        services.AddScoped<ITokenService, TokenService>();
+        services.AddSingleton<PasswordHasher>();
+        services.AddScoped<TokenService>();
 
         services.Configure<StorageOptions>(configuration.GetSection(StorageOptions.SectionName));
-        services.AddSingleton<IFileStorage, LocalFileStorage>();
+        services.AddSingleton<FileStorage>();
 
         services.Configure<EmailOptions>(configuration.GetSection(EmailOptions.SectionName));
-        services.AddScoped<IEmailSender, SmtpEmailSender>();
+        services.AddScoped<EmailSender>();
 
         // Background jobs can be switched off (the integration tests do that) with "Jobs:Enabled": false.
         if (configuration.GetValue("Jobs:Enabled", true))

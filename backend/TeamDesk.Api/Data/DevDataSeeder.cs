@@ -7,7 +7,7 @@ namespace TeamDesk.Data;
 /// users for every role, two teams, categories and ~40 tickets from the last 30 days.
 /// Each part runs only if its table is still empty.
 /// </summary>
-public class DevDataSeeder(AppDbContext db, IPasswordHasher passwordHasher, IClock clock)
+public class DevDataSeeder(AppDbContext db, PasswordHasher passwordHasher, IClock clock)
 {
     public const string DemoPassword = "Demo123!";
 

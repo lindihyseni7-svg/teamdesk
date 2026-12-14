@@ -7,10 +7,10 @@ namespace TeamDesk.Services;
 /// so it can be tested with a fake clock, without waiting for timers.
 /// </summary>
 public class SlaMonitorService(
-    IAppDbContext db,
-    IActivityService activity,
-    INotificationService notifications,
-    IClock clock) : ISlaMonitorService
+    AppDbContext db,
+    ActivityService activity,
+    NotificationService notifications,
+    IClock clock)
 {
     public static readonly TimeSpan AutoCloseAfter = TimeSpan.FromDays(3);
 

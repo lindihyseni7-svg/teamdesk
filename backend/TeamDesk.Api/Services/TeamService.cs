@@ -4,10 +4,10 @@ using Microsoft.EntityFrameworkCore;
 namespace TeamDesk.Services;
 
 public class TeamService(
-    IAppDbContext db,
+    AppDbContext db,
     ICurrentUser currentUser,
     IClock clock,
-    IValidator<SaveTeamRequest> validator) : ITeamService
+    IValidator<SaveTeamRequest> validator)
 {
     public async Task<IReadOnlyList<TeamDto>> GetAllAsync(CancellationToken cancellationToken)
     {
