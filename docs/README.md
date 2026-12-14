@@ -8,3 +8,4 @@ Një dokument për secilin modul, në rendin si u ndërtua. Lexoji me radhë.
 | 1 | [Setup](01-setup.md) | Struktura, EF Core, Docker, Swagger |
 | 2 | [Auth](02-auth.md) | JWT, refresh token, role dhe permissions |
 | 3 | [Administrimi](03-admin.md) | Users, teams, categories, SLA |
+| 4 | [Tiketat](04-tiketat.md) | Workflow, caktimi, activity log, concurrency |
