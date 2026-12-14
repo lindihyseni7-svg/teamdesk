@@ -9,3 +9,4 @@ Një dokument për secilin modul, në rendin si u ndërtua. Lexoji me radhë.
 | 2 | [Auth](02-auth.md) | JWT, refresh token, role dhe permissions |
 | 3 | [Administrimi](03-admin.md) | Users, teams, categories, SLA |
 | 4 | [Tiketat](04-tiketat.md) | Workflow, caktimi, activity log, concurrency |
+| 5 | [Komentet dhe attachments](05-komentet-attachments.md) | Shënime të brendshme, upload i sigurt |
