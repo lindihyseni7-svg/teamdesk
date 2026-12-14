@@ -308,11 +308,14 @@ public class TicketService(
     /// <summary>Tells the customer and the assignee about a status change, but never the person who made it.</summary>
     private async Task NotifyStatusChangeAsync(Ticket ticket, Viewer actor, CancellationToken cancellationToken)
     {
+        var statusText = ticket.Status == TicketStatus.InProgress ? "in progress" : ticket.Status.ToString().ToLower();
+        var nowText = $"{ticket.DisplayNumber} is now {statusText}.";
+
         if (ticket.CustomerId != actor.Id)
         {
             var message = ticket.Status == TicketStatus.Resolved
                 ? $"{ticket.DisplayNumber} was resolved. Close it if the problem is fixed, or reopen it if not."
-                : $"{ticket.DisplayNumber} is now {ticket.Status}.";
+                : nowText;
 
             // An email only for "Resolved", the moment the customer needs to act.
             await notifications.NotifyAsync(ticket.CustomerId, NotificationType.StatusChanged, message, ticket,
@@ -322,7 +325,7 @@ public class TicketService(
         if (ticket.AssigneeId is not null && ticket.AssigneeId != actor.Id)
         {
             await notifications.NotifyAsync(ticket.AssigneeId.Value, NotificationType.StatusChanged,
-                $"{ticket.DisplayNumber} is now {ticket.Status}.", ticket, sendEmail: false, cancellationToken);
+                nowText, ticket, sendEmail: false, cancellationToken);
         }
     }
 

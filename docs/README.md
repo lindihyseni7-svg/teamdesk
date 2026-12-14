@@ -13,3 +13,4 @@ Një dokument për secilin modul, në rendin si u ndërtua. Lexoji me radhë.
 | 6 | [Njoftimet dhe email](06-njoftimet-email.md) | Outbox pattern, background job, Mailpit |
 | 7 | [SLA dhe jobs](07-sla-jobs.md) | Eskalimi, auto-close, PeriodicJob |
 | 8 | [Dashboard](08-dashboard.md) | Statistikat, % SLA, demo data |
+| 9 | [Frontend](09-frontend.md) | Next.js, tokenat, permissions në UI |
