@@ -21,6 +21,7 @@ Kur do të ndryshosh diçka, gjej rreshtin dhe hap këto file.
 | Email-at | `Services/EmailSender.cs`, `Jobs/EmailOutboxJob.cs` | |
 | Eskalimi dhe mbyllja automatike | `Services/SlaMonitorService.cs`, `Jobs/SlaMonitorJob.cs`, `Jobs/AutoCloseJob.cs` | |
 | Dashboard | `DashboardController`, `DashboardService` | `app/(app)/dashboard/`, `components/dashboard/` |
+| Udhëzimi për përdoruesit e rinj | | `lib/guide.ts` (të gjitha tekstet), `components/guide/`, `app/(app)/help/` |
 | Tabelat e databazës | `Data/AppDbContext.cs`, `Data/Migrations/` | |
 | Demo data (8 përdorues, 40 tiketa) | `Data/DevDataSeeder.cs` | Butonat demo te `app/(auth)/login/` |
 | Gabimet → 400/401/403/404/409 | `Common/AppException.cs`, `Common/GlobalExceptionHandler.cs` | `lib/api.ts` (`ApiError`) |
