@@ -39,13 +39,11 @@ backend/
 ├── TeamDesk.Api/
 │   ├── Program.cs     ← fillimi: këtu regjistrohet gjithçka
 │   ├── Controllers/   ← URL-të (GET /api/tickets ...). Të shkurtër: thërrasin një service.
-│   ├── Services/      ← logjika (TicketService, CommentService ...)
+│   ├── Services/      ← logjika (TicketService, CommentService ...), JWT dhe punët në background
 │   ├── Entities/      ← tabelat si klasa C# (Ticket, User, Comment ...)
 │   ├── Dtos/          ← çka vjen dhe çka kthehet në JSON
 │   ├── Data/          ← AppDbContext, migrations, demo data
-│   ├── Security/      ← lejet, JWT, password hashing
-│   ├── Jobs/          ← punë që ndodhin vetë çdo X minuta
-│   └── Common/        ← gabimet, settings, gjëra të vogla të përbashkëta
+│   └── Common/        ← lejet sipas rolit, gabimet, settings
 └── TeamDesk.Tests/
     ├── Unit/          ← teste të shpejta për services
     └── Integration/   ← teste të krejt API-së me PostgreSQL të vërtetë
@@ -56,13 +54,13 @@ backend/
 ```
 frontend/src/
 ├── app/            ← faqet. Folderi = URL (app/(app)/tickets/page.tsx → /tickets)
-├── components/     ← pjesët e faqeve: ui/, layout/, tickets/, dashboard/
+├── components/     ← pjesët e faqeve (ui.tsx = butonat, format, modal; pjesa tjetër një file për çdo pjesë)
 └── lib/            ← api.ts (thirrjet), auth.tsx (kush je), types.ts, useApi.ts
 ```
 
 ## Si kalon një request: "Agjenti e merr tiketën"
 
-1. Butoni **Claim ticket** te `components/tickets/TicketActions.tsx` thërret `api.post("/tickets/{id}/claim")`.
+1. Butoni **Claim ticket** te `components/TicketActions.tsx` thërret `api.post("/tickets/{id}/claim")`.
 2. `lib/api.ts` shton token-in: `Authorization: Bearer ...`.
 3. Next.js e dërgon te backend-i.
 4. ASP.NET kontrollon token-in dhe lejen `[HasPermission(Permissions.TicketsClaim)]`.
