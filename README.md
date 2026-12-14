@@ -48,7 +48,7 @@ Planning and module-by-module documentation (in Albanian) is in [`docs/`](docs/)
 - [x] SLA monitoring and escalation (background jobs)
 - [x] Dashboard and reports
 - [x] Next.js frontend
-- [ ] Integration tests and CI with GitHub Actions
+- [x] Integration tests and CI with GitHub Actions
 - [ ] Deployment and demo accounts
 
 ## Running locally
