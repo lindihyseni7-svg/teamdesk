@@ -5,6 +5,7 @@ using TeamDesk.Application.Attachments;
 using TeamDesk.Application.Auth;
 using TeamDesk.Application.Categories;
 using TeamDesk.Application.Comments;
+using TeamDesk.Application.Dashboard;
 using TeamDesk.Application.Notifications;
 using TeamDesk.Application.Sla;
 using TeamDesk.Application.SlaPolicies;
@@ -32,6 +33,7 @@ public static class DependencyInjection
         services.AddScoped<ICommentService, CommentService>();
         services.AddScoped<IAttachmentService, AttachmentService>();
         services.AddScoped<ISlaMonitorService, SlaMonitorService>();
+        services.AddScoped<IDashboardService, DashboardService>();
 
         return services;
     }
