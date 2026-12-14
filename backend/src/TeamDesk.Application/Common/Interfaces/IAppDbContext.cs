@@ -12,6 +12,8 @@ public interface IAppDbContext
     DbSet<SlaPolicy> SlaPolicies { get; }
     DbSet<Ticket> Tickets { get; }
     DbSet<ActivityLog> ActivityLogs { get; }
+    DbSet<Comment> Comments { get; }
+    DbSet<Attachment> Attachments { get; }
 
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
 }
