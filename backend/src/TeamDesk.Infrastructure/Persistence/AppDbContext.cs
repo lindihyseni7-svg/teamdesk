@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using TeamDesk.Application.Common.Interfaces;
 using TeamDesk.Domain.Entities;
+using TeamDesk.Infrastructure.Persistence.Configurations;
 
 namespace TeamDesk.Infrastructure.Persistence;
 
@@ -11,9 +12,12 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<Team> Teams => Set<Team>();
     public DbSet<Category> Categories => Set<Category>();
     public DbSet<SlaPolicy> SlaPolicies => Set<SlaPolicy>();
+    public DbSet<Ticket> Tickets => Set<Ticket>();
+    public DbSet<ActivityLog> ActivityLogs => Set<ActivityLog>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.HasSequence<int>(TicketConfiguration.NumberSequence).StartsAt(1000);
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
     }
 }
