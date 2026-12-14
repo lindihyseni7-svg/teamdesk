@@ -2,13 +2,14 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TeamDesk.Api.Authorization;
 using TeamDesk.Application.Categories;
+using TeamDesk.Application.Common.Interfaces;
 using TeamDesk.Application.Common.Security;
 
 namespace TeamDesk.Api.Controllers;
 
 [ApiController]
 [Route("api/categories")]
-public class CategoriesController(ICategoryService categories) : ControllerBase
+public class CategoriesController(ICategoryService categories, ICurrentUser currentUser) : ControllerBase
 {
     /// <summary>Active categories for every signed-in user. Admins can also ask for inactive ones.</summary>
     [HttpGet]
@@ -16,7 +17,7 @@ public class CategoriesController(ICategoryService categories) : ControllerBase
     [ProducesResponseType<IReadOnlyList<CategoryDto>>(StatusCodes.Status200OK)]
     public async Task<IActionResult> GetAll([FromQuery] bool includeInactive, CancellationToken cancellationToken)
     {
-        var canSeeInactive = includeInactive && User.FindFirst("role")?.Value == "Admin";
+        var canSeeInactive = includeInactive && RolePermissions.Has(currentUser.Role, Permissions.CategoriesManage);
         return Ok(await categories.GetAllAsync(canSeeInactive, cancellationToken));
     }
 
