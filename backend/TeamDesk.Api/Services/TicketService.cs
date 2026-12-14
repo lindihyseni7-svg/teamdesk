@@ -23,7 +23,6 @@ public class TicketService(
         if (query.Priority is not null) tickets = tickets.Where(t => t.Priority == query.Priority);
         if (query.CategoryId is not null) tickets = tickets.Where(t => t.CategoryId == query.CategoryId);
         if (query.AssigneeId is not null) tickets = tickets.Where(t => t.AssigneeId == query.AssigneeId);
-        if (query.TeamId is not null) tickets = tickets.Where(t => t.TeamId == query.TeamId);
         if (query.Unassigned == true) tickets = tickets.Where(t => t.AssigneeId == null);
 
         if (query.Overdue == true)
@@ -112,7 +111,6 @@ public class TicketService(
     {
         var viewer = await access.GetViewerAsync(cancellationToken);
 
-        var customerId = await ResolveCustomerAsync(viewer, request.CustomerId, cancellationToken);
         var category = await GetActiveCategoryAsync(request.CategoryId, cancellationToken);
         var sla = await db.SlaPolicies.FirstAsync(s => s.Priority == request.Priority, cancellationToken);
 
@@ -124,7 +122,7 @@ public class TicketService(
             Description = request.Description.Trim(),
             Priority = request.Priority,
             CategoryId = category.Id,
-            CustomerId = customerId,
+            CustomerId = viewer.Id, // whoever opens the ticket is its customer
             TeamId = category.DefaultTeamId, // the ticket lands in the queue of the category's team
             CreatedAt = now,
             UpdatedAt = now
@@ -136,33 +134,6 @@ public class TicketService(
         await db.SaveChangesAsync(cancellationToken);
 
         return await GetByIdAsync(ticket.Id, cancellationToken);
-    }
-
-    public async Task<TicketDetailsDto> UpdateAsync(Guid id, UpdateTicketRequest request, CancellationToken cancellationToken)
-    {
-        var viewer = await access.GetViewerAsync(cancellationToken);
-        var ticket = await access.GetVisibleTicketAsync(id, viewer, cancellationToken);
-
-        EnsureNotClosed(ticket);
-        if (viewer.IsCustomer && ticket.Status != TicketStatus.Open)
-        {
-            throw new ConflictException("You can edit your ticket only while it is open.");
-        }
-
-        if (ticket.CategoryId != request.CategoryId)
-        {
-            await GetActiveCategoryAsync(request.CategoryId, cancellationToken);
-            ticket.CategoryId = request.CategoryId;
-        }
-
-        ticket.Title = request.Title.Trim();
-        ticket.Description = request.Description.Trim();
-        ticket.UpdatedAt = clock.UtcNow;
-
-        activity.Log(ticket, ActivityAction.Updated);
-        await db.SaveChangesAsync(cancellationToken);
-
-        return await GetByIdAsync(id, cancellationToken);
     }
 
     // ───────────────────────────── Workflow ─────────────────────────────
@@ -313,26 +284,6 @@ public class TicketService(
             await notifications.NotifyAsync(ticket.AssigneeId.Value, NotificationType.StatusChanged,
                 nowText, ticket, sendEmail: false, cancellationToken);
         }
-    }
-
-    private async Task<Guid> ResolveCustomerAsync(Viewer viewer, Guid? requestedCustomerId, CancellationToken cancellationToken)
-    {
-        // Customers always open tickets for themselves.
-        if (viewer.IsCustomer)
-        {
-            return viewer.Id;
-        }
-
-        // Staff open tickets on behalf of a customer (e.g. after a phone call).
-        if (requestedCustomerId is null)
-        {
-            throw new ConflictException("Choose the customer this ticket is for.");
-        }
-
-        var isCustomer = await db.Users.AnyAsync(
-            u => u.Id == requestedCustomerId && u.Role == UserRole.Customer && u.IsActive, cancellationToken);
-
-        return isCustomer ? requestedCustomerId.Value : throw new NotFoundException("Customer not found.");
     }
 
     private async Task<Category> GetActiveCategoryAsync(int categoryId, CancellationToken cancellationToken)

@@ -14,14 +14,14 @@ Secila pjesë: **çka**, **pse**, dhe **ku** është kodi.
 - Çdo refresh jep refresh token të ri. Nëse dikush përdor një të vjetër (ndoshta të vjedhur), mbyllen **të gjitha** sesionet e atij përdoruesi.
 - Fjalëkalimet ruhen si hash (PBKDF2), refresh token-at si SHA-256, kurrë si tekst.
 
-**Kodi:** `Services/AuthService.cs`, `Security/TokenService.cs`, `Controllers/AuthController.cs`
+**Kodi:** `Services/AuthService.cs`, `Services/TokenService.cs`, `Controllers/AuthController.cs`
 
 ## 2. Lejet (permissions)
 
 Rolet s'shkruhen nëpër controller-a. Çdo rol ka një listë lejesh në **një vend**:
 
 ```csharp
-// Security/RolePermissions.cs
+// Common/Permissions.cs
 [UserRole.Agent] = [TicketsCreate, TicketsViewTeam, TicketsClaim, CommentsInternal, ...]
 ```
 
@@ -43,7 +43,7 @@ Open ──► InProgress ──► Resolved ──► Closed
 ```
 
 - `Entities/TicketWorkflow.cs`: cilat lëvizje ekzistojnë.
-- `Services/TicketPermissions.cs`: kush i bën. Klienti vetëm mbyll ose rihap një tiketë "Resolved", agjenti vetëm tiketat e veta, manageri të gjitha.
+- `TicketPermissions` (te `Services/TicketAccess.cs`): kush i bën. Klienti vetëm mbyll ose rihap një tiketë "Resolved", agjenti vetëm tiketat e veta, manageri të gjitha.
 - Për ta mbyllur një tiketë pa e zgjidhur duhet një arsye.
 
 ## 4. Kush e sheh një tiketë
@@ -63,7 +63,7 @@ Kur dikush hap një tiketë që s'e lejohet ta shohë, merr **404**, jo 403. Kë
 | Medium | 8 orë | 3 ditë |
 | Low | 1 ditë | 7 ditë |
 
-Tri punë (`Jobs/`) nisen vetë bashkë me API-n:
+Tri punë (`Services/BackgroundJobs.cs`) nisen vetë bashkë me API-n:
 
 | Job | Sa shpesh | Çka bën |
 |---|---|---|

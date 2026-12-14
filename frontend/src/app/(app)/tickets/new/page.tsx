@@ -2,11 +2,8 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Button } from "@/components/ui/Button";
-import { ErrorMessage } from "@/components/ui/Feedback";
-import { Field, Input, Select, Textarea } from "@/components/ui/Form";
-import { Card, PageHeader } from "@/components/ui/Layout";
-import { PageTip } from "@/components/guide/PageTip";
+import { Button, ErrorMessage, Field, Input, Select, Textarea, Card, PageHeader } from "@/components/ui";
+import { PageTip } from "@/components/PageTip";
 import { useApi } from "@/lib/useApi";
 import { api } from "@/lib/api";
 import { PRIORITIES, type Category, type TicketDetails, type TicketPriority } from "@/lib/types";

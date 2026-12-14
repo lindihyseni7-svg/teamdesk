@@ -2,9 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Button } from "@/components/ui/Button";
-import { ErrorMessage } from "@/components/ui/Feedback";
-import { Field, Input } from "@/components/ui/Form";
+import { Button, ErrorMessage, Field, Input } from "@/components/ui";
 import { useAuth } from "@/lib/auth";
 
 export default function RegisterPage() {

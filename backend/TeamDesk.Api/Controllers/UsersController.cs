@@ -12,13 +12,6 @@ public class UsersController(UserService users) : ControllerBase
     public async Task<IActionResult> GetAll([FromQuery] UserQuery query, CancellationToken cancellationToken) =>
         Ok(await users.GetAllAsync(query, cancellationToken));
 
-    [HttpGet("{id:guid}")]
-    [HasPermission(Permissions.UsersView)]
-    [ProducesResponseType<UserDto>(StatusCodes.Status200OK)]
-    [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound)]
-    public async Task<IActionResult> GetById(Guid id, CancellationToken cancellationToken) =>
-        Ok(await users.GetByIdAsync(id, cancellationToken));
-
     [HttpPost]
     [HasPermission(Permissions.UsersManage)]
     [ProducesResponseType<UserDto>(StatusCodes.Status201Created)]
@@ -27,14 +20,8 @@ public class UsersController(UserService users) : ControllerBase
     public async Task<IActionResult> Create(CreateUserRequest request, CancellationToken cancellationToken)
     {
         var user = await users.CreateAsync(request, cancellationToken);
-        return CreatedAtAction(nameof(GetById), new { id = user.Id }, user);
+        return Created($"/api/users/{user.Id}", user);
     }
-
-    [HttpPut("{id:guid}")]
-    [HasPermission(Permissions.UsersManage)]
-    [ProducesResponseType<UserDto>(StatusCodes.Status200OK)]
-    public async Task<IActionResult> Update(Guid id, UpdateUserRequest request, CancellationToken cancellationToken) =>
-        Ok(await users.UpdateAsync(id, request, cancellationToken));
 
     [HttpPatch("{id:guid}/role")]
     [HasPermission(Permissions.UsersManage)]

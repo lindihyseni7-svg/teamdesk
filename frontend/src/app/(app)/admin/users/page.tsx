@@ -1,13 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@/components/ui/Button";
-import { EmptyState, ErrorMessage, Spinner } from "@/components/ui/Feedback";
-import { Field, Input, Select } from "@/components/ui/Form";
-import { Badge, Card, PageHeader } from "@/components/ui/Layout";
-import { Modal } from "@/components/ui/Modal";
-import { Pagination } from "@/components/ui/Pagination";
-import { PageTip } from "@/components/guide/PageTip";
+import { Button, EmptyState, ErrorMessage, Spinner, Field, Input, Select, Badge, Card, PageHeader, Modal, Pagination } from "@/components/ui";
+import { PageTip } from "@/components/PageTip";
 import { useApi } from "@/lib/useApi";
 import { api, toQueryString } from "@/lib/api";
 import { useAuth } from "@/lib/auth";

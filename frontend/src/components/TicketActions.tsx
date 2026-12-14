@@ -7,10 +7,7 @@ import { useApi } from "@/lib/useApi";
 import { Permissions } from "@/lib/permissions";
 import { canMove } from "@/lib/workflow";
 import { PRIORITIES, type PagedResult, type TicketDetails, type TicketStatus, type User } from "@/lib/types";
-import { Button } from "../ui/Button";
-import { ErrorMessage } from "../ui/Feedback";
-import { Field, Select, Textarea } from "../ui/Form";
-import { Modal } from "../ui/Modal";
+import { Button, ErrorMessage, Field, Select, Textarea, Modal } from "./ui";
 
 interface Props {
   ticket: TicketDetails;

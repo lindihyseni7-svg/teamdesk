@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Header } from "@/components/layout/Header";
-import { Sidebar } from "@/components/layout/Sidebar";
-import { Spinner } from "@/components/ui/Feedback";
+import { Header } from "@/components/Header";
+import { Sidebar } from "@/components/Sidebar";
+import { Spinner } from "@/components/ui";
 import { useAuth } from "@/lib/auth";
 
 /** Layout for every page behind the login: sidebar + header. Signed-out users go to /login. */

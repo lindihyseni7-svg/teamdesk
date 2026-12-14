@@ -30,13 +30,8 @@ public class TicketsController(TicketService tickets, ActivityService activity) 
     public async Task<IActionResult> Create(CreateTicketRequest request, CancellationToken cancellationToken)
     {
         var ticket = await tickets.CreateAsync(request, cancellationToken);
-        return CreatedAtAction(nameof(GetById), new { id = ticket.Id }, ticket);
+        return Created($"/api/tickets/{ticket.Id}", ticket);
     }
-
-    [HttpPut("{id:guid}")]
-    [ProducesResponseType<TicketDetailsDto>(StatusCodes.Status200OK)]
-    public async Task<IActionResult> Update(Guid id, UpdateTicketRequest request, CancellationToken cancellationToken) =>
-        Ok(await tickets.UpdateAsync(id, request, cancellationToken));
 
     [HttpPatch("{id:guid}/status")]
     [ProducesResponseType<TicketDetailsDto>(StatusCodes.Status200OK)]

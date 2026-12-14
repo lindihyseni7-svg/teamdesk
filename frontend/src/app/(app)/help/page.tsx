@@ -1,9 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { PriorityBadge, StatusBadge } from "@/components/tickets/TicketBadges";
-import { Button } from "@/components/ui/Button";
-import { Card, PageHeader } from "@/components/ui/Layout";
+import { PriorityBadge, StatusBadge } from "@/components/TicketBadges";
+import { Button, Card, PageHeader } from "@/components/ui";
 import { useAuth } from "@/lib/auth";
 import { roleGuides } from "@/lib/guide";
 import { useTips } from "@/lib/useTips";

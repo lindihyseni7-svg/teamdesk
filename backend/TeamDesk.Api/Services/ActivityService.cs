@@ -25,11 +25,7 @@ public class ActivityService(AppDbContext db, ICurrentUser currentUser, IClock c
     {
         var logs = db.ActivityLogs.AsNoTracking();
 
-        if (query.ActorId is not null) logs = logs.Where(a => a.ActorId == query.ActorId);
-        if (query.TicketId is not null) logs = logs.Where(a => a.TicketId == query.TicketId);
         if (query.Action is not null) logs = logs.Where(a => a.Action == query.Action);
-        if (query.From is not null) logs = logs.Where(a => a.CreatedAt >= query.From);
-        if (query.To is not null) logs = logs.Where(a => a.CreatedAt <= query.To);
 
         return await logs
             .OrderByDescending(a => a.CreatedAt)

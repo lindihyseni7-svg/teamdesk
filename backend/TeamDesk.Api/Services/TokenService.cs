@@ -5,7 +5,7 @@ using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.JsonWebTokens;
 using Microsoft.IdentityModel.Tokens;
 
-namespace TeamDesk.Security;
+namespace TeamDesk.Services;
 
 public class TokenService(IOptions<JwtOptions> options, IClock clock)
 {

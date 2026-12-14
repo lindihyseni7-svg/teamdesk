@@ -1,12 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@/components/ui/Button";
-import { ErrorMessage, Spinner, SuccessMessage } from "@/components/ui/Feedback";
-import { Input } from "@/components/ui/Form";
-import { Card, PageHeader } from "@/components/ui/Layout";
-import { PriorityBadge } from "@/components/tickets/TicketBadges";
-import { PageTip } from "@/components/guide/PageTip";
+import { Button, ErrorMessage, Spinner, SuccessMessage, Input, Card, PageHeader } from "@/components/ui";
+import { PriorityBadge } from "@/components/TicketBadges";
+import { PageTip } from "@/components/PageTip";
 import { useApi } from "@/lib/useApi";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";

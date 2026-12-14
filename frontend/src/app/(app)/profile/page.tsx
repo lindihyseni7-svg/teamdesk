@@ -1,11 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@/components/ui/Button";
-import { ErrorMessage, SuccessMessage } from "@/components/ui/Feedback";
-import { Field, Input } from "@/components/ui/Form";
-import { Card, PageHeader } from "@/components/ui/Layout";
-import { PageTip } from "@/components/guide/PageTip";
+import { Button, ErrorMessage, SuccessMessage, Field, Input, Card, PageHeader } from "@/components/ui";
+import { PageTip } from "@/components/PageTip";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { humanize } from "@/lib/format";

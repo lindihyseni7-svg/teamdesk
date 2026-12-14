@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { Spinner } from "@/components/ui/Feedback";
+import { Spinner } from "@/components/ui";
 import { useAuth } from "@/lib/auth";
 
 /** "/" only sends the user to the right place. */

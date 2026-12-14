@@ -32,12 +32,4 @@ public class AttachmentsController(AttachmentService attachments) : ControllerBa
         var download = await attachments.DownloadAsync(id, cancellationToken);
         return File(download.Content, download.ContentType, download.FileName);
     }
-
-    [HttpDelete("api/attachments/{id:guid}")]
-    [ProducesResponseType(StatusCodes.Status204NoContent)]
-    public async Task<IActionResult> Delete(Guid id, CancellationToken cancellationToken)
-    {
-        await attachments.DeleteAsync(id, cancellationToken);
-        return NoContent();
-    }
 }

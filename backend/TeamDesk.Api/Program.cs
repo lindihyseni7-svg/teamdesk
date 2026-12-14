@@ -92,7 +92,7 @@ services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     });
 
 // One rule per permission: [HasPermission("tickets.assign")] passes only
-// if the user's role has that permission (Security/RolePermissions.cs).
+// if the user's role has that permission (Common/Permissions.cs).
 services.AddAuthorization(options =>
 {
     foreach (var permission in Permissions.All)
