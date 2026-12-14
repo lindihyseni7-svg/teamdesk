@@ -1,4 +1,4 @@
-import { Badge, type BadgeColor } from "../ui/Layout";
+import { Badge, type BadgeColor } from "./ui";
 import { humanize } from "@/lib/format";
 import type { TicketPriority, TicketStatus } from "@/lib/types";
 

@@ -1,11 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@/components/ui/Button";
-import { ErrorMessage, Spinner } from "@/components/ui/Feedback";
-import { Input, Select } from "@/components/ui/Form";
-import { Badge, Card, PageHeader } from "@/components/ui/Layout";
-import { PageTip } from "@/components/guide/PageTip";
+import { Button, ErrorMessage, Spinner, Input, Select, Badge, Card, PageHeader } from "@/components/ui";
+import { PageTip } from "@/components/PageTip";
 import { useApi } from "@/lib/useApi";
 import { api } from "@/lib/api";
 import type { Category, Team } from "@/lib/types";

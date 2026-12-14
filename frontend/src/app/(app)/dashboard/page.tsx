@@ -1,12 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { WelcomeGuide } from "@/components/guide/WelcomeGuide";
-import { BreakdownList } from "@/components/dashboard/BreakdownList";
-import { DailyChart } from "@/components/dashboard/DailyChart";
-import { StatCard } from "@/components/dashboard/StatCard";
-import { ErrorMessage, Spinner } from "@/components/ui/Feedback";
-import { Card, PageHeader } from "@/components/ui/Layout";
+import { WelcomeGuide } from "@/components/WelcomeGuide";
+import { BreakdownList, DailyChart, StatCard } from "@/components/Dashboard";
+import { ErrorMessage, Spinner, Card, PageHeader } from "@/components/ui";
 import { useApi } from "@/lib/useApi";
 import { useAuth } from "@/lib/auth";
 import { Permissions } from "@/lib/permissions";

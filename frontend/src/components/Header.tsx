@@ -2,7 +2,7 @@
 
 import { useAuth } from "@/lib/auth";
 import { humanize } from "@/lib/format";
-import { Button } from "../ui/Button";
+import { Button } from "./ui";
 import { NotificationBell } from "./NotificationBell";
 
 export function Header({ onOpenMenu }: { onOpenMenu: () => void }) {

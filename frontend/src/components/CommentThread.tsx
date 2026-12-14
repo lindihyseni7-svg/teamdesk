@@ -6,10 +6,7 @@ import { useAuth } from "@/lib/auth";
 import { timeAgo } from "@/lib/format";
 import { Permissions } from "@/lib/permissions";
 import type { Attachment, Comment } from "@/lib/types";
-import { Button } from "../ui/Button";
-import { ErrorMessage } from "../ui/Feedback";
-import { Checkbox, Textarea } from "../ui/Form";
-import { Badge } from "../ui/Layout";
+import { Button, ErrorMessage, Checkbox, Textarea, Badge } from "./ui";
 import { AttachmentList } from "./AttachmentList";
 
 interface Props {

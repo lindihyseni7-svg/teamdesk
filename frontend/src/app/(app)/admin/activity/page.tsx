@@ -2,12 +2,9 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { describeActivity } from "@/components/tickets/ActivityTimeline";
-import { ErrorMessage, Spinner } from "@/components/ui/Feedback";
-import { Select } from "@/components/ui/Form";
-import { Card, PageHeader } from "@/components/ui/Layout";
-import { Pagination } from "@/components/ui/Pagination";
-import { PageTip } from "@/components/guide/PageTip";
+import { describeActivity } from "@/components/ActivityTimeline";
+import { ErrorMessage, Spinner, Select, Card, PageHeader, Pagination } from "@/components/ui";
+import { PageTip } from "@/components/PageTip";
 import { useApi } from "@/lib/useApi";
 import { toQueryString } from "@/lib/api";
 import { formatDate, humanize } from "@/lib/format";

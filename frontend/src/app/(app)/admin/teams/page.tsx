@@ -2,12 +2,8 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Button } from "@/components/ui/Button";
-import { ErrorMessage, Spinner } from "@/components/ui/Feedback";
-import { Field, Input, Textarea } from "@/components/ui/Form";
-import { PageHeader } from "@/components/ui/Layout";
-import { Modal } from "@/components/ui/Modal";
-import { PageTip } from "@/components/guide/PageTip";
+import { Button, ErrorMessage, Spinner, Field, Input, Textarea, PageHeader, Modal } from "@/components/ui";
+import { PageTip } from "@/components/PageTip";
 import { useApi } from "@/lib/useApi";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";

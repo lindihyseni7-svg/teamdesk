@@ -2,11 +2,8 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Button } from "@/components/ui/Button";
-import { EmptyState, ErrorMessage, Spinner } from "@/components/ui/Feedback";
-import { Card, PageHeader } from "@/components/ui/Layout";
-import { Pagination } from "@/components/ui/Pagination";
-import { PageTip } from "@/components/guide/PageTip";
+import { Button, EmptyState, ErrorMessage, Spinner, Card, PageHeader, Pagination } from "@/components/ui";
+import { PageTip } from "@/components/PageTip";
 import { useApi } from "@/lib/useApi";
 import { api } from "@/lib/api";
 import { timeAgo } from "@/lib/format";

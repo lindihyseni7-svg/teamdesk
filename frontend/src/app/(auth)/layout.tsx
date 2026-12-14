@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { Spinner } from "@/components/ui/Feedback";
+import { Spinner } from "@/components/ui";
 import { useAuth } from "@/lib/auth";
 
 /** Layout for login and register: a centered card. Signed-in users go to the dashboard. */

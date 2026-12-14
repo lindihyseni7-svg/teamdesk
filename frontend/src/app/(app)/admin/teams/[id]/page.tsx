@@ -3,10 +3,7 @@
 import Link from "next/link";
 import { Suspense, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
-import { Button } from "@/components/ui/Button";
-import { ErrorMessage, Spinner } from "@/components/ui/Feedback";
-import { Field, Input, Select, Textarea } from "@/components/ui/Form";
-import { Card, PageHeader } from "@/components/ui/Layout";
+import { Button, ErrorMessage, Spinner, Field, Input, Select, Textarea, Card, PageHeader } from "@/components/ui";
 import { useApi } from "@/lib/useApi";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
