@@ -1,9 +1,11 @@
 using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
+using TeamDesk.Application.Activity;
 using TeamDesk.Application.Auth;
 using TeamDesk.Application.Categories;
 using TeamDesk.Application.SlaPolicies;
 using TeamDesk.Application.Teams;
+using TeamDesk.Application.Tickets;
 using TeamDesk.Application.Users;
 
 namespace TeamDesk.Application;
@@ -19,6 +21,9 @@ public static class DependencyInjection
         services.AddScoped<IUserService, UserService>();
         services.AddScoped<ITeamService, TeamService>();
         services.AddScoped<ICategoryService, CategoryService>();
+        services.AddScoped<IActivityService, ActivityService>();
+        services.AddScoped<TicketAccess>();
+        services.AddScoped<ITicketService, TicketService>();
 
         return services;
     }
