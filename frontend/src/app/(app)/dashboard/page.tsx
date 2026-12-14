@@ -6,7 +6,7 @@ import { DailyChart } from "@/components/dashboard/DailyChart";
 import { StatCard } from "@/components/dashboard/StatCard";
 import { ErrorMessage, Spinner } from "@/components/ui/Feedback";
 import { Card, PageHeader } from "@/components/ui/Layout";
-import { useApi } from "@/hooks/useApi";
+import { useApi } from "@/lib/useApi";
 import { useAuth } from "@/lib/auth";
 import { Permissions } from "@/lib/permissions";
 import type { AgentPerformance, MyDashboard, Overview } from "@/lib/types";

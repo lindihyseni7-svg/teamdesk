@@ -1,8 +1,8 @@
-# Two ways to use this file:
-#   docker compose up -d                       → only PostgreSQL + Mailpit (for running the code from your IDE)
-#   docker compose --profile app up --build    → the whole app: http://localhost:3000
+# Start everything:   docker compose up --build     → open http://localhost:3000
+# Only the database:  docker compose up -d postgres  (when you run the code yourself, see README)
 
 services:
+  # The database.
   postgres:
     image: postgres:17-alpine
     container_name: teamdesk-postgres
@@ -20,37 +20,24 @@ services:
       timeout: 3s
       retries: 10
 
-  # Catches every email the app sends. Open http://localhost:8025 to read them.
-  mailpit:
-    image: axllent/mailpit:latest
-    container_name: teamdesk-mailpit
-    ports:
-      - "1025:1025"
-      - "8025:8025"
-
-  # ── The app itself (only with --profile app) ──
+  # The backend (ASP.NET Core). Only the frontend talks to it, so it has no port for the browser.
   api:
-    profiles: ["app"]
     build: ./backend
     container_name: teamdesk-api
     environment:
       ConnectionStrings__Default: "Host=postgres;Port=5432;Database=teamdesk;Username=teamdesk;Password=teamdesk_dev"
-      Database__SetupOnStartup: "true"   # run migrations and add the demo data
-      # Demo key only. In a real deployment this comes from a secret store.
-      Jwt__SigningKey: "docker-demo-signing-key-change-me-0123456789abcdef"
-      App__FrontendUrl: "http://localhost:3000"
-      Email__Host: "mailpit"
+      Database__SetupOnStartup: "true"   # create the tables and add the demo data
+      Jwt__SigningKey: "docker-demo-signing-key-change-me-0123456789abcdef"   # demo only
+      Email__Host: "${EMAIL_HOST:-}"     # empty = emails are written to the API log
       Storage__RootPath: "/app/uploads"
-    ports:
-      - "5080:8080"
     volumes:
       - uploads:/app/uploads
     depends_on:
       postgres:
         condition: service_healthy
 
+  # The frontend (Next.js). It sends every /api request to the backend.
   web:
-    profiles: ["app"]
     build:
       context: ./frontend
       args:
@@ -60,6 +47,15 @@ services:
       - "3000:3000"
     depends_on:
       - api
+
+  # Optional: a fake mail server to read the emails in a browser.
+  #   EMAIL_HOST=mailpit docker compose --profile email up --build   → emails at http://localhost:8025
+  mailpit:
+    profiles: ["email"]
+    image: axllent/mailpit:latest
+    container_name: teamdesk-mailpit
+    ports:
+      - "8025:8025"
 
 volumes:
   postgres-data:

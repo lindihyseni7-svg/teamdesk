@@ -7,7 +7,7 @@ import { ErrorMessage, Spinner } from "@/components/ui/Feedback";
 import { Select } from "@/components/ui/Form";
 import { Card, PageHeader } from "@/components/ui/Layout";
 import { Pagination } from "@/components/ui/Pagination";
-import { useApi } from "@/hooks/useApi";
+import { useApi } from "@/lib/useApi";
 import { toQueryString } from "@/lib/api";
 import { formatDate, humanize } from "@/lib/format";
 import type { Activity, PagedResult } from "@/lib/types";

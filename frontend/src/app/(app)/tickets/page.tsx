@@ -9,7 +9,7 @@ import { EmptyState, ErrorMessage, Spinner } from "@/components/ui/Feedback";
 import { Input, Select } from "@/components/ui/Form";
 import { Card, PageHeader } from "@/components/ui/Layout";
 import { Pagination } from "@/components/ui/Pagination";
-import { useApi } from "@/hooks/useApi";
+import { useApi } from "@/lib/useApi";
 import { useAuth } from "@/lib/auth";
 import { timeAgo, humanize } from "@/lib/format";
 import { Permissions } from "@/lib/permissions";

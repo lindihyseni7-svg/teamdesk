@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
-import { useApi } from "@/hooks/useApi";
+import { useApi } from "@/lib/useApi";
 import { Permissions } from "@/lib/permissions";
 import { canMove } from "@/lib/workflow";
 import { PRIORITIES, type PagedResult, type TicketDetails, type TicketStatus, type User } from "@/lib/types";

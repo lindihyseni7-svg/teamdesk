@@ -7,7 +7,7 @@ import { Field, Input, Select } from "@/components/ui/Form";
 import { Badge, Card, PageHeader } from "@/components/ui/Layout";
 import { Modal } from "@/components/ui/Modal";
 import { Pagination } from "@/components/ui/Pagination";
-import { useApi } from "@/hooks/useApi";
+import { useApi } from "@/lib/useApi";
 import { api, toQueryString } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { timeAgo } from "@/lib/format";

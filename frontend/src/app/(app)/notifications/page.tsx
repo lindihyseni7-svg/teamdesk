@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { EmptyState, ErrorMessage, Spinner } from "@/components/ui/Feedback";
 import { Card, PageHeader } from "@/components/ui/Layout";
 import { Pagination } from "@/components/ui/Pagination";
-import { useApi } from "@/hooks/useApi";
+import { useApi } from "@/lib/useApi";
 import { api } from "@/lib/api";
 import { timeAgo } from "@/lib/format";
 import type { Notification, PagedResult } from "@/lib/types";
