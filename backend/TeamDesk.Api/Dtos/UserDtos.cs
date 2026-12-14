@@ -23,7 +23,6 @@ public record CreateUserRequest(
     UserRole Role,
     int? TeamId);
 
-public record UpdateUserRequest([Required, MaxLength(100)] string FullName, int? TeamId);
 
 public record ChangeRoleRequest(UserRole Role);
 

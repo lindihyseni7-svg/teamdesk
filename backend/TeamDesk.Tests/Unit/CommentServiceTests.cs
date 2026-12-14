@@ -66,7 +66,7 @@ public class CommentServiceTests
     }
 
     [Fact]
-    public async Task Edit_AfterFifteenMinutes_ThrowsForbidden()
+    public async Task Delete_AfterFifteenMinutes_ThrowsForbidden()
     {
         SignInAs(_customer);
         var comment = await _sut.AddAsync(_ticket.Id, new AddCommentRequest("Typo"), default);
@@ -74,7 +74,7 @@ public class CommentServiceTests
         _clock.UtcNow = _clock.UtcNow.AddMinutes(16);
 
         await Assert.ThrowsAsync<ForbiddenException>(() =>
-            _sut.EditAsync(comment.Id, new EditCommentRequest("Fixed"), default));
+            _sut.DeleteAsync(comment.Id, default));
     }
 
     private void SignInAs(User user)

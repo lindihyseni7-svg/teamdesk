@@ -17,12 +17,6 @@ public class CategoriesController(CategoryService categories, ICurrentUser curre
         return Ok(await categories.GetAllAsync(canSeeInactive, cancellationToken));
     }
 
-    [HttpGet("{id:int}")]
-    [Authorize]
-    [ProducesResponseType<CategoryDto>(StatusCodes.Status200OK)]
-    public async Task<IActionResult> GetById(int id, CancellationToken cancellationToken) =>
-        Ok(await categories.GetByIdAsync(id, cancellationToken));
-
     [HttpPost]
     [HasPermission(Permissions.CategoriesManage)]
     [ProducesResponseType<CategoryDto>(StatusCodes.Status201Created)]
@@ -30,7 +24,7 @@ public class CategoriesController(CategoryService categories, ICurrentUser curre
     public async Task<IActionResult> Create(SaveCategoryRequest request, CancellationToken cancellationToken)
     {
         var category = await categories.CreateAsync(request, cancellationToken);
-        return CreatedAtAction(nameof(GetById), new { id = category.Id }, category);
+        return Created($"/api/categories/{category.Id}", category);
     }
 
     [HttpPut("{id:int}")]

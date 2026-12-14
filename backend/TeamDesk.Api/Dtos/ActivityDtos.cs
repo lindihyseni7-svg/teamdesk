@@ -12,5 +12,4 @@ public record ActivityDto(
     string? NewValue,
     DateTime CreatedAt);
 
-public record ActivityQuery(Guid? ActorId = null, Guid? TicketId = null, ActivityAction? Action = null,
-    DateTime? From = null, DateTime? To = null, int Page = 1, int PageSize = 50) : PageQuery(Page, PageSize);
+public record ActivityQuery(ActivityAction? Action = null, int Page = 1, int PageSize = 50) : PageQuery(Page, PageSize);

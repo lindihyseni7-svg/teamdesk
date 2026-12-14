@@ -59,7 +59,6 @@ public record TicketQuery(
     TicketPriority? Priority = null,
     int? CategoryId = null,
     Guid? AssigneeId = null,
-    int? TeamId = null,
     bool? Unassigned = null,
     bool? Overdue = null,
     string? Search = null,
@@ -67,18 +66,11 @@ public record TicketQuery(
     int Page = 1,
     int PageSize = 20) : PageQuery(Page, PageSize);
 
-/// <summary>CustomerId is only used when a staff member opens a ticket for a customer.</summary>
 public record CreateTicketRequest(
     [Required, MaxLength(200)] string Title,
     [Required, MaxLength(5000)] string Description,
     [Range(1, int.MaxValue)] int CategoryId,
-    TicketPriority Priority = TicketPriority.Medium,
-    Guid? CustomerId = null);
-
-public record UpdateTicketRequest(
-    [Required, MaxLength(200)] string Title,
-    [Required, MaxLength(5000)] string Description,
-    [Range(1, int.MaxValue)] int CategoryId);
+    TicketPriority Priority = TicketPriority.Medium);
 
 public record ChangeTicketStatusRequest(TicketStatus Status, [MaxLength(500)] string? Reason = null);
 

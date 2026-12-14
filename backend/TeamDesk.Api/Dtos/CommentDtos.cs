@@ -15,4 +15,3 @@ public record CommentDto(
 
 public record AddCommentRequest([Required, MaxLength(5000)] string Body, bool IsInternal = false);
 
-public record EditCommentRequest([Required, MaxLength(5000)] string Body);

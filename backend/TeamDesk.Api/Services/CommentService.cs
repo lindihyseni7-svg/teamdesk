@@ -80,17 +80,6 @@ public class CommentService(
         return await GetDtoAsync(comment.Id, cancellationToken);
     }
 
-    public async Task<CommentDto> EditAsync(Guid commentId, EditCommentRequest request, CancellationToken cancellationToken)
-    {
-        var comment = await GetOwnCommentAsync(commentId, cancellationToken);
-
-        comment.Body = request.Body.Trim();
-        comment.EditedAt = clock.UtcNow;
-        await db.SaveChangesAsync(cancellationToken);
-
-        return await GetDtoAsync(commentId, cancellationToken);
-    }
-
     public async Task DeleteAsync(Guid commentId, CancellationToken cancellationToken)
     {
         var viewer = await access.GetViewerAsync(cancellationToken);
@@ -125,7 +114,7 @@ public class CommentService(
 
     private static string Shorten(string text) => text.Length <= 80 ? text : text[..77] + "...";
 
-    /// <summary>Authors can change their comment during the first 15 minutes.</summary>
+    /// <summary>Authors can delete their comment during the first 15 minutes.</summary>
     private async Task<Comment> GetOwnCommentAsync(Guid commentId, CancellationToken cancellationToken)
     {
         var viewer = await access.GetViewerAsync(cancellationToken);

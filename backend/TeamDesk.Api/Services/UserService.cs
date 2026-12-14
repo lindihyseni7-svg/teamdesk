@@ -62,16 +62,6 @@ public class UserService(
         return await GetByIdAsync(user.Id, cancellationToken);
     }
 
-    public async Task<UserDto> UpdateAsync(Guid id, UpdateUserRequest request, CancellationToken cancellationToken)
-    {
-        var user = await FindAsync(id, cancellationToken);
-        user.FullName = request.FullName.Trim();
-        await SetTeamAsync(user, request.TeamId, cancellationToken);
-
-        await db.SaveChangesAsync(cancellationToken);
-        return await GetByIdAsync(id, cancellationToken);
-    }
-
     public async Task<UserDto> ChangeRoleAsync(Guid id, ChangeRoleRequest request, CancellationToken cancellationToken)
     {
         if (id == currentUser.Id)

@@ -87,21 +87,6 @@ public class AttachmentService(
         return new FileDownload(stream, attachment.FileName, attachment.ContentType);
     }
 
-    public async Task DeleteAsync(Guid attachmentId, CancellationToken cancellationToken)
-    {
-        var viewer = await access.GetViewerAsync(cancellationToken);
-        var attachment = await GetVisibleAttachmentAsync(attachmentId, cancellationToken);
-
-        if (attachment.UploadedById != viewer.Id && viewer.Role != UserRole.Admin)
-        {
-            throw new ForbiddenException("Only the person who uploaded the file can delete it.");
-        }
-
-        db.Attachments.Remove(attachment);
-        await db.SaveChangesAsync(cancellationToken);
-        await storage.DeleteAsync(attachment.StoragePath, cancellationToken);
-    }
-
     private async Task<Attachment> GetVisibleAttachmentAsync(Guid attachmentId, CancellationToken cancellationToken)
     {
         var viewer = await access.GetViewerAsync(cancellationToken);

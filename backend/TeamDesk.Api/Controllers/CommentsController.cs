@@ -20,11 +20,6 @@ public class CommentsController(CommentService comments) : ControllerBase
         return Created($"/api/tickets/{ticketId}/comments", comment);
     }
 
-    [HttpPut("api/comments/{id:guid}")]
-    [ProducesResponseType<CommentDto>(StatusCodes.Status200OK)]
-    public async Task<IActionResult> Edit(Guid id, EditCommentRequest request, CancellationToken cancellationToken) =>
-        Ok(await comments.EditAsync(id, request, cancellationToken));
-
     [HttpDelete("api/comments/{id:guid}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> Delete(Guid id, CancellationToken cancellationToken)
