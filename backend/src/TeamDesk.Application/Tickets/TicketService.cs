@@ -4,6 +4,7 @@ using TeamDesk.Application.Activity;
 using TeamDesk.Application.Common.Exceptions;
 using TeamDesk.Application.Common.Interfaces;
 using TeamDesk.Application.Common.Models;
+using TeamDesk.Application.Notifications;
 using TeamDesk.Domain.Entities;
 using TeamDesk.Domain.Enums;
 
@@ -13,6 +14,7 @@ public class TicketService(
     IAppDbContext db,
     TicketAccess access,
     IActivityService activity,
+    INotificationService notifications,
     IClock clock,
     IValidator<CreateTicketRequest> createValidator,
     IValidator<UpdateTicketRequest> updateValidator,
@@ -201,6 +203,7 @@ public class TicketService(
         ticket.ChangeStatus(request.Status, clock.UtcNow, request.Reason?.Trim());
 
         activity.Log(ticket, ActivityAction.StatusChanged, oldStatus.ToString(), ticket.Status.ToString());
+        await NotifyStatusChangeAsync(ticket, viewer, cancellationToken);
         await db.SaveChangesAsync(cancellationToken);
 
         return await GetByIdAsync(id, cancellationToken);
@@ -286,6 +289,12 @@ public class TicketService(
             ticket.AssigneeId = assignee.Id;
             ticket.TeamId = assignee.TeamId ?? ticket.TeamId; // the ticket follows the assignee's team
             activity.Log(ticket, ActivityAction.Assigned, oldName, assignee.FullName);
+
+            if (assignee.Id != viewer.Id)
+            {
+                await notifications.NotifyAsync(assignee.Id, NotificationType.TicketAssigned,
+                    $"{ticket.DisplayNumber} \"{ticket.Title}\" was assigned to you.", ticket, sendEmail: true, cancellationToken);
+            }
         }
 
         ticket.UpdatedAt = clock.UtcNow;
@@ -295,6 +304,27 @@ public class TicketService(
     }
 
     // ───────────────────────────── Helpers ─────────────────────────────
+
+    /// <summary>Tells the customer and the assignee about a status change, but never the person who made it.</summary>
+    private async Task NotifyStatusChangeAsync(Ticket ticket, Viewer actor, CancellationToken cancellationToken)
+    {
+        if (ticket.CustomerId != actor.Id)
+        {
+            var message = ticket.Status == TicketStatus.Resolved
+                ? $"{ticket.DisplayNumber} was resolved. Close it if the problem is fixed, or reopen it if not."
+                : $"{ticket.DisplayNumber} is now {ticket.Status}.";
+
+            // An email only for "Resolved", the moment the customer needs to act.
+            await notifications.NotifyAsync(ticket.CustomerId, NotificationType.StatusChanged, message, ticket,
+                sendEmail: ticket.Status == TicketStatus.Resolved, cancellationToken);
+        }
+
+        if (ticket.AssigneeId is not null && ticket.AssigneeId != actor.Id)
+        {
+            await notifications.NotifyAsync(ticket.AssigneeId.Value, NotificationType.StatusChanged,
+                $"{ticket.DisplayNumber} is now {ticket.Status}.", ticket, sendEmail: false, cancellationToken);
+        }
+    }
 
     private async Task<Guid> ResolveCustomerAsync(Viewer viewer, Guid? requestedCustomerId, CancellationToken cancellationToken)
     {

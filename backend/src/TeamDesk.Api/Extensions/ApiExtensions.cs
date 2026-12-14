@@ -2,6 +2,7 @@ using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using TeamDesk.Api.Infrastructure;
 using TeamDesk.Api.OpenApi;
+using TeamDesk.Application.Common;
 using TeamDesk.Application.Common.Interfaces;
 using TeamDesk.Infrastructure.Persistence;
 using TeamDesk.Infrastructure.Persistence.Seed;
@@ -23,7 +24,9 @@ public static class ApiExtensions
         services.AddExceptionHandler<GlobalExceptionHandler>();
         services.AddOpenApi(options => options.AddDocumentTransformer<BearerSecuritySchemeTransformer>());
 
-        var frontendUrl = configuration["FrontendUrl"] ?? "http://localhost:3000";
+        services.Configure<AppOptions>(configuration.GetSection(AppOptions.SectionName));
+
+        var frontendUrl = configuration[$"{AppOptions.SectionName}:FrontendUrl"] ?? "http://localhost:3000";
         services.AddCors(options => options.AddDefaultPolicy(policy => policy
             .WithOrigins(frontendUrl)
             .AllowAnyHeader()

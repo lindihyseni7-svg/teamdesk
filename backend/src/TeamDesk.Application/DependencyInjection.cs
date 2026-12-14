@@ -5,6 +5,7 @@ using TeamDesk.Application.Attachments;
 using TeamDesk.Application.Auth;
 using TeamDesk.Application.Categories;
 using TeamDesk.Application.Comments;
+using TeamDesk.Application.Notifications;
 using TeamDesk.Application.SlaPolicies;
 using TeamDesk.Application.Teams;
 using TeamDesk.Application.Tickets;
@@ -24,6 +25,7 @@ public static class DependencyInjection
         services.AddScoped<ITeamService, TeamService>();
         services.AddScoped<ICategoryService, CategoryService>();
         services.AddScoped<IActivityService, ActivityService>();
+        services.AddScoped<INotificationService, NotificationService>();
         services.AddScoped<TicketAccess>();
         services.AddScoped<ITicketService, TicketService>();
         services.AddScoped<ICommentService, CommentService>();
