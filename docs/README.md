@@ -10,3 +10,4 @@ Një dokument për secilin modul, në rendin si u ndërtua. Lexoji me radhë.
 | 3 | [Administrimi](03-admin.md) | Users, teams, categories, SLA |
 | 4 | [Tiketat](04-tiketat.md) | Workflow, caktimi, activity log, concurrency |
 | 5 | [Komentet dhe attachments](05-komentet-attachments.md) | Shënime të brendshme, upload i sigurt |
+| 6 | [Njoftimet dhe email](06-njoftimet-email.md) | Outbox pattern, background job, Mailpit |
