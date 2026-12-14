@@ -1,0 +1,26 @@
+using Microsoft.EntityFrameworkCore;
+using TeamDesk.Application.Common.Interfaces;
+using TeamDesk.Domain.Enums;
+using TeamDesk.Infrastructure.Persistence;
+
+namespace TeamDesk.UnitTests.Common;
+
+public class FakeClock : IClock
+{
+    public DateTime UtcNow { get; set; } = new(2026, 12, 14, 9, 0, 0, DateTimeKind.Utc);
+}
+
+public class FakeCurrentUser : ICurrentUser
+{
+    public Guid Id { get; set; }
+    public UserRole Role { get; set; } = UserRole.Admin;
+    public bool IsAuthenticated => Id != Guid.Empty;
+}
+
+public static class TestDb
+{
+    /// <summary>A fresh in-memory database for every test, so tests never affect each other.</summary>
+    public static AppDbContext Create() => new(new DbContextOptionsBuilder<AppDbContext>()
+        .UseInMemoryDatabase(Guid.NewGuid().ToString())
+        .Options);
+}
