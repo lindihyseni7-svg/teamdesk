@@ -26,7 +26,7 @@ public class SmtpEmailSender(IOptions<EmailOptions> options) : IEmailSender
 
         if (!string.IsNullOrEmpty(_options.Username))
         {
-            await client.AuthenticateAsync(_options.Username, _options.Password, cancellationToken);
+            await client.AuthenticateAsync(_options.Username, _options.Password ?? "", cancellationToken);
         }
 
         await client.SendAsync(message, cancellationToken);

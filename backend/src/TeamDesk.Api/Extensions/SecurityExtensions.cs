@@ -57,14 +57,17 @@ public static class SecurityExtensions
     }
 
     /// <summary>Max 5 login/register attempts per minute from the same IP address.</summary>
-    public static IServiceCollection AddAuthRateLimiting(this IServiceCollection services)
+    public static IServiceCollection AddAuthRateLimiting(this IServiceCollection services, IConfiguration configuration)
     {
+        // 5 tries per minute by default. The integration tests raise it, because they log in many times.
+        var permitLimit = configuration.GetValue("RateLimiting:AuthPermitLimit", 5);
+
         services.AddRateLimiter(options =>
         {
             options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
             options.AddPolicy(AuthRateLimitPolicy, context => RateLimitPartition.GetFixedWindowLimiter(
                 context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
-                _ => new FixedWindowRateLimiterOptions { PermitLimit = 5, Window = TimeSpan.FromMinutes(1) }));
+                _ => new FixedWindowRateLimiterOptions { PermitLimit = permitLimit, Window = TimeSpan.FromMinutes(1) }));
         });
 
         return services;
