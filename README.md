@@ -1,8 +1,23 @@
 # TeamDesk
 
-A customer support and ticketing platform built like a real SaaS product. Customers report issues, support agents resolve them, managers monitor team performance and admins run the system.
+![CI](https://github.com/lindihyseni7-svg/teamdesk/actions/workflows/ci.yml/badge.svg)
 
-> **Status:** feature complete. Runs locally with one Docker command; see [Quick start](#quick-start).
+A customer support and ticketing platform built like a real SaaS product. Customers report problems as tickets, support agents solve them, managers watch deadlines and team performance, and admins set up the system.
+
+It runs locally with one command (`docker compose up --build`) and comes with demo accounts and realistic demo data.
+
+![Manager dashboard](docs/screenshots/1-manager-dashboard.png)
+
+## Screenshots
+
+| | |
+|---|---|
+| **Ticket list (agent)**: filters, status and priority badges, escalated tickets | **Ticket details**: conversation, internal note, SLA timers, activity log |
+| ![Agent ticket list](docs/screenshots/2-agent-tickets.png) | ![Ticket details](docs/screenshots/3-ticket-details.png) |
+| **Sign in**: one click demo accounts for every role | **User management (admin)** |
+| ![Sign in](docs/screenshots/4-login.png) | ![Admin users](docs/screenshots/5-admin-users.png) |
+
+The REST API is documented with OpenAPI and Swagger UI ([screenshot](docs/screenshots/6-swagger.png)).
 
 ## Tech stack
 
@@ -22,14 +37,16 @@ One backend project with plain folders, one frontend app:
 ```
 backend/TeamDesk.Api/
   Controllers/   HTTP endpoints (thin, they call a service)
-  Services/      business logic, one service per feature
+  Services/      business logic, one service per feature, JWT, background jobs
   Entities/      database tables as C# classes, ticket workflow rules
   Dtos/          request and response shapes, with validation attributes
   Data/          EF Core DbContext, migrations, demo data
-  Security/      permissions, JWT, password hashing
-  Jobs/          background jobs (SLA escalation, auto-close, email)
+  Common/        permissions per role, errors, settings
 backend/TeamDesk.Tests/   unit and integration tests
-frontend/src/             Next.js pages, components and API client
+frontend/src/
+  app/           pages (folder = URL)
+  components/    page parts, ui.tsx holds the small building blocks
+  lib/           API client, auth, types
 ```
 
 The browser only talks to the frontend (`localhost:3000`), which forwards `/api/*` to the backend.
