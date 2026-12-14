@@ -36,8 +36,8 @@ public static class ApiExtensions
         return services;
     }
 
-    /// <summary>Swagger UI, automatic migrations and demo data. Only used while developing.</summary>
-    public static async Task UseDevelopmentToolsAsync(this WebApplication app)
+    /// <summary>Swagger UI at /swagger. Only while developing.</summary>
+    public static void UseSwaggerDocs(this WebApplication app)
     {
         app.MapOpenApi();
         app.UseSwaggerUI(options =>
@@ -45,7 +45,14 @@ public static class ApiExtensions
             options.SwaggerEndpoint("/openapi/v1.json", "TeamDesk API v1");
             options.DocumentTitle = "TeamDesk API";
         });
+    }
 
+    /// <summary>
+    /// Creates or updates the tables (migrations) and adds the demo data if the database is empty.
+    /// Runs in development, and in Docker when "Database:SetupOnStartup" is true.
+    /// </summary>
+    public static async Task SetupDatabaseAsync(this WebApplication app)
+    {
         using var scope = app.Services.CreateScope();
         await scope.ServiceProvider.GetRequiredService<AppDbContext>().Database.MigrateAsync();
         await scope.ServiceProvider.GetRequiredService<DevDataSeeder>().SeedAsync();

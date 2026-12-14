@@ -1,3 +1,7 @@
+# Two ways to use this file:
+#   docker compose up -d                       → only PostgreSQL + Mailpit (for running the code from your IDE)
+#   docker compose --profile app up --build    → the whole app: http://localhost:3000
+
 services:
   postgres:
     image: postgres:17-alpine
@@ -24,5 +28,39 @@ services:
       - "1025:1025"
       - "8025:8025"
 
+  # ── The app itself (only with --profile app) ──
+  api:
+    profiles: ["app"]
+    build: ./backend
+    container_name: teamdesk-api
+    environment:
+      ConnectionStrings__Default: "Host=postgres;Port=5432;Database=teamdesk;Username=teamdesk;Password=teamdesk_dev"
+      Database__SetupOnStartup: "true"   # run migrations and add the demo data
+      # Demo key only. In a real deployment this comes from a secret store.
+      Jwt__SigningKey: "docker-demo-signing-key-change-me-0123456789abcdef"
+      App__FrontendUrl: "http://localhost:3000"
+      Email__Host: "mailpit"
+      Storage__RootPath: "/app/uploads"
+    ports:
+      - "5080:8080"
+    volumes:
+      - uploads:/app/uploads
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  web:
+    profiles: ["app"]
+    build:
+      context: ./frontend
+      args:
+        API_URL: "http://api:8080"
+    container_name: teamdesk-web
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+
 volumes:
   postgres-data:
+  uploads:

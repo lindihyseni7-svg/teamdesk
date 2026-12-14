@@ -15,3 +15,4 @@ Një dokument për secilin modul, në rendin si u ndërtua. Lexoji me radhë.
 | 8 | [Dashboard](08-dashboard.md) | Statistikat, % SLA, demo data |
 | 9 | [Frontend](09-frontend.md) | Next.js, tokenat, permissions në UI |
 | 10 | [Testet dhe CI](10-testet-ci.md) | Integration tests me Testcontainers, GitHub Actions |
+| 11 | [Docker](11-docker.md) | Multi-stage build, docker compose për krejt app |

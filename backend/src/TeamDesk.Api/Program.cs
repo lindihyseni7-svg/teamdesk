@@ -20,7 +20,12 @@ app.UseStatusCodePages();
 
 if (app.Environment.IsDevelopment())
 {
-    await app.UseDevelopmentToolsAsync();
+    app.UseSwaggerDocs();
+}
+
+if (app.Environment.IsDevelopment() || app.Configuration.GetValue<bool>("Database:SetupOnStartup"))
+{
+    await app.SetupDatabaseAsync();
 }
 
 app.UseCors();
