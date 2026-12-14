@@ -26,7 +26,7 @@ TeamDesk.Infrastructure → EF Core, PostgreSQL, external services
 TeamDesk.Domain         → entities and business rules, no dependencies
 ```
 
-Planning documents (requirements, ER diagram, API design) are in [`docs/`](docs/).
+Planning and module-by-module documentation (in Albanian) is in [`docs/`](docs/).
 
 ## Security highlights
 
