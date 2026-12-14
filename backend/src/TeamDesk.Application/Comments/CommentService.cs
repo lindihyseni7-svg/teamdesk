@@ -4,6 +4,7 @@ using TeamDesk.Application.Activity;
 using TeamDesk.Application.Attachments;
 using TeamDesk.Application.Common.Exceptions;
 using TeamDesk.Application.Common.Interfaces;
+using TeamDesk.Application.Notifications;
 using TeamDesk.Application.Tickets;
 using TeamDesk.Domain.Entities;
 using TeamDesk.Domain.Enums;
@@ -14,6 +15,7 @@ public class CommentService(
     IAppDbContext db,
     TicketAccess access,
     IActivityService activity,
+    INotificationService notifications,
     IClock clock,
     IValidator<AddCommentRequest> addValidator,
     IValidator<EditCommentRequest> editValidator) : ICommentService
@@ -84,6 +86,7 @@ public class CommentService(
         ticket.UpdatedAt = now;
         db.Comments.Add(comment);
         activity.Log(ticket, ActivityAction.Commented, newValue: request.IsInternal ? "Internal note" : null);
+        await NotifyAboutCommentAsync(ticket, viewer, comment, cancellationToken);
         await db.SaveChangesAsync(cancellationToken);
 
         return await GetDtoAsync(comment.Id, cancellationToken);
@@ -113,6 +116,27 @@ public class CommentService(
         db.Comments.Remove(comment);
         await db.SaveChangesAsync(cancellationToken);
     }
+
+    /// <summary>
+    /// Staff reply → the customer gets an email. Customer reply → the assigned agent gets an in-app notification.
+    /// Internal notes never notify the customer.
+    /// </summary>
+    private async Task NotifyAboutCommentAsync(Ticket ticket, Viewer author, Comment comment, CancellationToken cancellationToken)
+    {
+        if (!author.IsCustomer && !comment.IsInternal && ticket.CustomerId != author.Id)
+        {
+            await notifications.NotifyAsync(ticket.CustomerId, NotificationType.NewComment,
+                $"New reply on {ticket.DisplayNumber}: {Shorten(comment.Body)}", ticket, sendEmail: true, cancellationToken);
+        }
+
+        if (ticket.AssigneeId is not null && ticket.AssigneeId != author.Id)
+        {
+            await notifications.NotifyAsync(ticket.AssigneeId.Value, NotificationType.NewComment,
+                $"New comment on {ticket.DisplayNumber}: {Shorten(comment.Body)}", ticket, sendEmail: false, cancellationToken);
+        }
+    }
+
+    private static string Shorten(string text) => text.Length <= 80 ? text : text[..77] + "...";
 
     /// <summary>Authors can change their comment during the first 15 minutes.</summary>
     private async Task<Comment> GetOwnCommentAsync(Guid commentId, CancellationToken cancellationToken)

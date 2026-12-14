@@ -3,7 +3,9 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using TeamDesk.Application.Common.Interfaces;
 using TeamDesk.Infrastructure.Common;
+using TeamDesk.Infrastructure.Email;
 using TeamDesk.Infrastructure.Identity;
+using TeamDesk.Infrastructure.Jobs;
 using TeamDesk.Infrastructure.Persistence;
 using TeamDesk.Infrastructure.Persistence.Seed;
 using TeamDesk.Infrastructure.Storage;
@@ -34,6 +36,15 @@ public static class DependencyInjection
 
         services.Configure<StorageOptions>(configuration.GetSection(StorageOptions.SectionName));
         services.AddSingleton<IFileStorage, LocalFileStorage>();
+
+        services.Configure<EmailOptions>(configuration.GetSection(EmailOptions.SectionName));
+        services.AddScoped<IEmailSender, SmtpEmailSender>();
+
+        // Background jobs can be switched off (the integration tests do that) with "Jobs:Enabled": false.
+        if (configuration.GetValue("Jobs:Enabled", true))
+        {
+            services.AddHostedService<EmailOutboxJob>();
+        }
 
         services.AddScoped<DevDataSeeder>();
 

@@ -1,4 +1,7 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
+using TeamDesk.Application.Common;
+using TeamDesk.Application.Notifications;
 using TeamDesk.Application.Common.Interfaces;
 using TeamDesk.Domain.Enums;
 using TeamDesk.Infrastructure.Persistence;
@@ -29,4 +32,10 @@ public static class TestDb
         db.Database.EnsureCreated(); // adds the seed data, e.g. the 4 SLA policies
         return db;
     }
+}
+
+public static class TestServices
+{
+    public static NotificationService Notifications(AppDbContext db, FakeCurrentUser currentUser, FakeClock clock) =>
+        new(db, currentUser, clock, Options.Create(new AppOptions()));
 }
