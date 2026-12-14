@@ -6,13 +6,22 @@ using MimeKit;
 
 namespace TeamDesk.Services;
 
-/// <summary>Sends email over SMTP. In development this is Mailpit (http://localhost:8025).</summary>
-public class EmailSender(IOptions<EmailOptions> options)
+/// <summary>
+/// Sends email over SMTP. Without an SMTP server ("Email:Host" is empty) the email is only
+/// written to the console, so you can run the app without any mail server.
+/// </summary>
+public class EmailSender(IOptions<EmailOptions> options, ILogger<EmailSender> logger)
 {
     private readonly EmailOptions _options = options.Value;
 
     public async Task SendAsync(string toEmail, string subject, string body, CancellationToken cancellationToken)
     {
+        if (string.IsNullOrWhiteSpace(_options.Host))
+        {
+            logger.LogInformation("Email to {To}: {Subject}\n{Body}", toEmail, subject, body);
+            return;
+        }
+
         var message = new MimeMessage();
         message.From.Add(new MailboxAddress(_options.FromName, _options.FromAddress));
         message.To.Add(MailboxAddress.Parse(toEmail));
