@@ -7,6 +7,7 @@ import { ErrorMessage, Spinner } from "@/components/ui/Feedback";
 import { Field, Input, Textarea } from "@/components/ui/Form";
 import { PageHeader } from "@/components/ui/Layout";
 import { Modal } from "@/components/ui/Modal";
+import { PageTip } from "@/components/guide/PageTip";
 import { useApi } from "@/lib/useApi";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
@@ -25,6 +26,7 @@ export default function TeamsPage() {
         description="Tickets are routed to a team by their category."
         actions={can(Permissions.TeamsManage) && <Button onClick={() => setIsCreateOpen(true)}>New team</Button>}
       />
+      <PageTip page="teams" />
 
       <ErrorMessage message={error} />
       {!data ? (

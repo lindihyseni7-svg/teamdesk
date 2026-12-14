@@ -9,6 +9,7 @@ import { EmptyState, ErrorMessage, Spinner } from "@/components/ui/Feedback";
 import { Input, Select } from "@/components/ui/Form";
 import { Card, PageHeader } from "@/components/ui/Layout";
 import { Pagination } from "@/components/ui/Pagination";
+import { PageTip } from "@/components/guide/PageTip";
 import { useApi } from "@/lib/useApi";
 import { useAuth } from "@/lib/auth";
 import { timeAgo, humanize } from "@/lib/format";
@@ -58,6 +59,7 @@ function TicketList() {
         description={isStaff ? "All tickets you can work on." : "Your support requests."}
         actions={can(Permissions.TicketsCreate) && <ButtonLink href="/tickets/new">New ticket</ButtonLink>}
       />
+      <PageTip page="tickets" />
 
       <Card padded={false}>
         {/* Filters */}

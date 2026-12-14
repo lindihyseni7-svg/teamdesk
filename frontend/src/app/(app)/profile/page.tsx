@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { ErrorMessage, SuccessMessage } from "@/components/ui/Feedback";
 import { Field, Input } from "@/components/ui/Form";
 import { Card, PageHeader } from "@/components/ui/Layout";
+import { PageTip } from "@/components/guide/PageTip";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { humanize } from "@/lib/format";
@@ -16,6 +17,7 @@ export default function ProfilePage() {
   return (
     <>
       <PageHeader title="My profile" description={`${user?.email} · ${user && humanize(user.role)}`} />
+      <PageTip page="profile" />
       <div className="grid max-w-4xl gap-6 md:grid-cols-2">
         <NameForm />
         <PasswordForm />

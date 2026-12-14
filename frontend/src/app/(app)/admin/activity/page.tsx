@@ -7,6 +7,7 @@ import { ErrorMessage, Spinner } from "@/components/ui/Feedback";
 import { Select } from "@/components/ui/Form";
 import { Card, PageHeader } from "@/components/ui/Layout";
 import { Pagination } from "@/components/ui/Pagination";
+import { PageTip } from "@/components/guide/PageTip";
 import { useApi } from "@/lib/useApi";
 import { toQueryString } from "@/lib/api";
 import { formatDate, humanize } from "@/lib/format";
@@ -32,6 +33,7 @@ export default function ActivityPage() {
           </Select>
         }
       />
+      <PageTip page="activity" />
 
       <ErrorMessage message={error} />
       {!data ? (

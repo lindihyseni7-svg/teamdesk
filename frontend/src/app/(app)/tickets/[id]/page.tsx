@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { useParams } from "next/navigation";
+import { PageTip } from "@/components/guide/PageTip";
 import { ActivityTimeline } from "@/components/tickets/ActivityTimeline";
 import { AttachmentList } from "@/components/tickets/AttachmentList";
 import { CommentThread } from "@/components/tickets/CommentThread";
@@ -64,6 +65,8 @@ function TicketView() {
         </div>
         <h1 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900">{t.title}</h1>
       </div>
+
+      <PageTip page="ticket" />
 
       <div className="grid gap-6 lg:grid-cols-3">
         {/* Left: description and conversation */}

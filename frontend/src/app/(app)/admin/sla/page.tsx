@@ -6,6 +6,7 @@ import { ErrorMessage, Spinner, SuccessMessage } from "@/components/ui/Feedback"
 import { Input } from "@/components/ui/Form";
 import { Card, PageHeader } from "@/components/ui/Layout";
 import { PriorityBadge } from "@/components/tickets/TicketBadges";
+import { PageTip } from "@/components/guide/PageTip";
 import { useApi } from "@/lib/useApi";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
@@ -21,6 +22,7 @@ export default function SlaPage() {
   return (
     <>
       <PageHeader title="SLA policies" description="Deadlines are counted from the moment a ticket is created. New values apply to new tickets." />
+      <PageTip page="sla" />
       <ErrorMessage message={error} />
       {!data ? (
         <Spinner />
