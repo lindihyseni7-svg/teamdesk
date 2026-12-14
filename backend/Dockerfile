@@ -4,17 +4,14 @@ FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 ENV DOTNET_CLI_TELEMETRY_OPTOUT=1
 
-# Copy only the project files first and restore. Docker caches this step,
-# so packages are downloaded again only when a .csproj changes.
-COPY src/TeamDesk.Domain/TeamDesk.Domain.csproj src/TeamDesk.Domain/
-COPY src/TeamDesk.Application/TeamDesk.Application.csproj src/TeamDesk.Application/
-COPY src/TeamDesk.Infrastructure/TeamDesk.Infrastructure.csproj src/TeamDesk.Infrastructure/
-COPY src/TeamDesk.Api/TeamDesk.Api.csproj src/TeamDesk.Api/
-RUN dotnet restore src/TeamDesk.Api/TeamDesk.Api.csproj
+# Copy only the project file first and restore. Docker caches this step,
+# so packages are downloaded again only when the .csproj changes.
+COPY TeamDesk.Api/TeamDesk.Api.csproj TeamDesk.Api/
+RUN dotnet restore TeamDesk.Api/TeamDesk.Api.csproj
 
 # Now the code, then publish a Release build.
-COPY src/ src/
-RUN dotnet publish src/TeamDesk.Api/TeamDesk.Api.csproj -c Release -o /app --no-restore
+COPY TeamDesk.Api/ TeamDesk.Api/
+RUN dotnet publish TeamDesk.Api/TeamDesk.Api.csproj -c Release -o /app --no-restore
 
 # ── Stage 2: run ────────────────────────────────────────────────
 # The runtime image is small and has no compiler.

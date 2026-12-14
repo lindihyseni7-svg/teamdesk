@@ -1,12 +1,4 @@
 <Solution>
-  <Folder Name="/src/">
-    <Project Path="src/TeamDesk.Api/TeamDesk.Api.csproj" />
-    <Project Path="src/TeamDesk.Application/TeamDesk.Application.csproj" />
-    <Project Path="src/TeamDesk.Domain/TeamDesk.Domain.csproj" />
-    <Project Path="src/TeamDesk.Infrastructure/TeamDesk.Infrastructure.csproj" />
-  </Folder>
-  <Folder Name="/tests/">
-    <Project Path="tests/TeamDesk.IntegrationTests/TeamDesk.IntegrationTests.csproj" />
-    <Project Path="tests/TeamDesk.UnitTests/TeamDesk.UnitTests.csproj" />
-  </Folder>
+  <Project Path="TeamDesk.Api/TeamDesk.Api.csproj" />
+  <Project Path="TeamDesk.Tests/TeamDesk.Tests.csproj" />
 </Solution>
