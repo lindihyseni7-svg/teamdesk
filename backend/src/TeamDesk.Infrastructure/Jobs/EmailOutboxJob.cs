@@ -1,6 +1,5 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using TeamDesk.Application.Common.Interfaces;
 using TeamDesk.Domain.Entities;
@@ -13,38 +12,18 @@ namespace TeamDesk.Infrastructure.Jobs;
 /// Every 30 seconds: send the emails waiting in the outbox.
 /// A failed email is tried again on the next run, up to 5 times.
 /// </summary>
-public class EmailOutboxJob(IServiceScopeFactory scopeFactory, ILogger<EmailOutboxJob> logger) : BackgroundService
+public class EmailOutboxJob(IServiceScopeFactory scopeFactory, ILogger<EmailOutboxJob> logger)
+    : PeriodicJob(scopeFactory, logger)
 {
-    private static readonly TimeSpan Interval = TimeSpan.FromSeconds(30);
     private const int BatchSize = 20;
 
-    protected override async Task ExecuteAsync(CancellationToken stoppingToken)
-    {
-        using var timer = new PeriodicTimer(Interval);
+    protected override TimeSpan Interval => TimeSpan.FromSeconds(30);
 
-        do
-        {
-            try
-            {
-                await SendPendingEmailsAsync(stoppingToken);
-            }
-            catch (Exception ex) when (!stoppingToken.IsCancellationRequested)
-            {
-                // A job must never crash the whole API. Log it and try again next time.
-                logger.LogError(ex, "Email outbox job failed");
-            }
-        }
-        while (await timer.WaitForNextTickAsync(stoppingToken));
-    }
-
-    public async Task SendPendingEmailsAsync(CancellationToken cancellationToken)
+    protected override async Task RunAsync(IServiceProvider services, CancellationToken cancellationToken)
     {
-        // A BackgroundService lives for the whole app, but DbContext is "scoped",
-        // so every run creates its own scope (its own DbContext).
-        using var scope = scopeFactory.CreateScope();
-        var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-        var sender = scope.ServiceProvider.GetRequiredService<IEmailSender>();
-        var clock = scope.ServiceProvider.GetRequiredService<IClock>();
+        var db = services.GetRequiredService<AppDbContext>();
+        var sender = services.GetRequiredService<IEmailSender>();
+        var clock = services.GetRequiredService<IClock>();
 
         var emails = await db.EmailOutbox
             .Where(e => e.Status == EmailStatus.Pending)
